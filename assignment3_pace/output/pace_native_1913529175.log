@@ -1,0 +1,5 @@
+pygame-ce 2.5.8 (SDL 2.32.10, Python 3.12.10)
+시드별 교통 시퀀스를 준비합니다.
+맵 seed 1913529175 / 날씨 sunset / 도로 폭 7.97m (같은 맵 다시 실행: python launch.py --seed 1913529175)
+설치와 첫 제어값을 기다립니다.
+로컬 결과: C:\Users\wgpip\OneDrive\문서\ChatGPT\인공지능과 자율주행\assignment3_pace\output\20261205-200448-738183\result.json

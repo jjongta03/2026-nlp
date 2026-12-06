@@ -1,0 +1,25 @@
+{
+  "local_debug": true,
+  "seed": 1913529175,
+  "weather": "sunset",
+  "road_width": 7.97,
+  "max_steps": 10000,
+  "metrics": {
+    "progress": 49.17067491711911,
+    "center": 24.802905007661092,
+    "elapsed": 89.9,
+    "lap_time": null,
+    "lap_finished": false,
+    "completed_laps": 0,
+    "target_laps": 1,
+    "lap_times": [],
+    "lane_reward": 49.17067491711911,
+    "collision_count": 1,
+    "traffic_violations": 0,
+    "lane_departure": false,
+    "off_road_seconds": 0.0,
+    "stopped_seconds": 5.0,
+    "lane_departure_timeout": false,
+    "termination_reason": "stop_timeout"
+  }
+}

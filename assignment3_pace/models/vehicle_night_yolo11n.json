@@ -1,0 +1,16 @@
+{
+  "checkpoint_sha256": "ce634019c58df05d1b3a211304d329e430c78a6f4a530aa9af729edfc1674dd6",
+  "onnx_sha256": "90fb0f82a7670a9641ceb9fe8959ca9453e7b9382a224130417a9fc072b2725f",
+  "input_shape": [
+    1,
+    3,
+    224,
+    384
+  ],
+  "classes": {
+    "0": "vehicle",
+    "1": "motorcycle"
+  },
+  "format": "ONNX opset12 float32, no embedded NMS",
+  "bytes": 10433073
+}

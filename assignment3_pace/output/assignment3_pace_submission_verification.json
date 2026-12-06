@@ -1,0 +1,12 @@
+{
+  "archive": "C:\\Users\\wgpip\\OneDrive\\\ubb38\uc11c\\ChatGPT\\\uc778\uacf5\uc9c0\ub2a5\uacfc \uc790\uc728\uc8fc\ud589\\assignment3_pace\\submission\\assignment3_pace_submission.zip",
+  "manifest_files": 87,
+  "crc": "passed",
+  "source_hashes": "passed",
+  "extracted_unit_tests": "passed",
+  "protocols": {
+    "controller": "passed",
+    "launcher_controller": "passed"
+  },
+  "zip_sha256": "94edf73a4c04330a2e76cd67519b0626c8fa13dc14860ddec5ad3a61279653ff"
+}

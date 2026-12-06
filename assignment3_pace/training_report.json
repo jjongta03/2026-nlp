@@ -1,0 +1,2388 @@
+{
+  "date": "2026-11-26",
+  "model": "COCO-pretrained YOLO11n fine-tuned for vehicle and motorcycle",
+  "learning": "Supervised object detection, not reinforcement learning",
+  "original_coco_weights_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+  "dataset": {
+    "version": 1,
+    "classes": {
+      "0": "vehicle",
+      "1": "motorcycle"
+    },
+    "label_method": "Depth-buffered instance-colour rendering; visible bounding rectangles.",
+    "runtime_inputs": "RGB only; generator metadata is never imported by controller.",
+    "splits": {
+      "train": [
+        1008,
+        1019,
+        1021,
+        1022,
+        1023,
+        1025,
+        1026,
+        1030,
+        1031,
+        1037,
+        1042,
+        1049,
+        1052,
+        1058,
+        1061,
+        1063,
+        1069,
+        1070,
+        1071,
+        1072,
+        1073,
+        1074,
+        1075,
+        1085,
+        1087,
+        1090,
+        1102,
+        1103,
+        1105,
+        1112,
+        1116,
+        1121
+      ],
+      "val": [
+        2000,
+        2004,
+        2005,
+        2006,
+        2007,
+        2012,
+        2013,
+        2014
+      ],
+      "test": [
+        3002,
+        3007,
+        3010,
+        3013,
+        3022,
+        3023,
+        3026,
+        3029,
+        3033,
+        3034,
+        3039,
+        3040
+      ]
+    },
+    "protected_environment_sha256": {
+      "assignment3_camera.py": "1c86857ff9d5113b2b4a1f842154e7f6d1314a44780a7f2809f44706b3121e02",
+      "assignment3_scene.py": "fb25506c67897e754c8d3fcc9afbebaf803b0128aaee1e7808e1eba55ab6d117",
+      "assignment3_sim.py": "1910d5fbeeffe53c1bf04468cca7af1bf5bc0ea900065f7f788ca978198e3cff",
+      "local.py": "4bd9c204723b2e93d3d9e8c958527db8cacaf58b7c7a9aee2ff7d4cd96b2f914",
+      "local_controller.py": "92580ff6bf6e063fe1955fb3304e3bce1b1c33f47c1a2e641bb42c42d2d4f309"
+    },
+    "images": {
+      "train": 1024,
+      "val": 256,
+      "test": 384
+    },
+    "weather": {
+      "night": 832,
+      "clear": 320,
+      "cloudy": 256,
+      "sunset": 256
+    },
+    "instances": {
+      "1": 1288,
+      "0": 2924
+    }
+  },
+  "training": {
+    "cpu": {
+      "epochs": 13,
+      "framework": {
+        "torch": "2.5.1+cpu",
+        "ultralytics": "8.3.253"
+      },
+      "selected_epoch": 13,
+      "elapsed_seconds": 1245.62
+    },
+    "gpu": {
+      "model": "YOLO11n",
+      "task": "Two-class vehicle/motorcycle detection",
+      "framework": {
+        "torch": "2.15.0+xpu",
+        "ultralytics": "8.4.219"
+      },
+      "device": "xpu:0",
+      "threads": 4,
+      "pretrained_weights_sha256": "0a9bb4680165bb533a931251a10537fcc2b8143c9735b42eea6386041fdb31cf",
+      "split_rule": "Different simulator seeds for train,validation,test; no adjacent-frame split.",
+      "training_script_sha256": "7a8d206c2db66f6b4ca9973c24db5d7a0f2a1e7ca76b06780eba399a75ba635a",
+      "initial_checkpoint_epoch": 13,
+      "initial_weights_sha256": "0a9bb4680165bb533a931251a10537fcc2b8143c9735b42eea6386041fdb31cf",
+      "dataset_manifest_sha256": "ca32e49a998df61c633dcc27c85da5acb6d2fbb137f6cb928c81df5494d33bf5",
+      "configuration": {
+        "epochs": 20,
+        "batch": 16,
+        "imgsz": 384,
+        "optimizer": "AdamW",
+        "lr0": 0.001,
+        "warmup_epochs": 3,
+        "warmup_bias_lr": 0.0,
+        "patience": 10,
+        "seed": 20261126,
+        "amp": false
+      },
+      "device_name": "Intel(R) Arc(TM) B390 GPU",
+      "training_seconds": 496.84,
+      "metrics": {
+        "metrics/precision(B)": 0.955291367960627,
+        "metrics/recall(B)": 0.8797161324369884,
+        "metrics/mAP50(B)": 0.940137521792951,
+        "metrics/mAP50-95(B)": 0.6754317653658657,
+        "fitness": 0.6754317653658657
+      },
+      "completed_epochs": 20,
+      "selected_epoch": 20
+    }
+  },
+  "weights": {
+    "checkpoint_sha256": "ce634019c58df05d1b3a211304d329e430c78a6f4a530aa9af729edfc1674dd6",
+    "onnx_sha256": "90fb0f82a7670a9641ceb9fe8959ca9453e7b9382a224130417a9fc072b2725f",
+    "input_shape": [
+      1,
+      3,
+      224,
+      384
+    ],
+    "classes": {
+      "0": "vehicle",
+      "1": "motorcycle"
+    },
+    "format": "ONNX opset12 float32, no embedded NMS",
+    "bytes": 10433073
+  },
+  "detection": {
+    "before_finetuning_validation": {
+      "split": "val",
+      "confidence": 0.25,
+      "iou": 0.5,
+      "seed_split": "scene-disjoint",
+      "model_sha256": "150f40e93df74547db8b9200881051b932facc67092d2ec59110b7dd9c346f6d",
+      "threads": 2,
+      "overall": {
+        "images": 256,
+        "instances": 625,
+        "operating_point": {
+          "tp": 20,
+          "fp": 0,
+          "fn": 605,
+          "precision": 1.0,
+          "recall": 0.032
+        },
+        "mAP50": 0.17331979131943245,
+        "mAP50_95": 0.09664374404233098,
+        "classes": {
+          "vehicle": {
+            "targets": 428,
+            "precision": 1.0,
+            "recall": 0.04672897196261682,
+            "AP50": 0.3466395826388649,
+            "AP50_95": 0.19328748808466195
+          },
+          "motorcycle": {
+            "targets": 197,
+            "precision": 0.0,
+            "recall": 0.0,
+            "AP50": 0.0,
+            "AP50_95": 0.0
+          }
+        },
+        "size_recall": {
+          "vehicle_resolved": {
+            "total": 187,
+            "found": 20,
+            "recall": 0.10695187165775401
+          },
+          "motorcycle_resolved": {
+            "total": 84,
+            "found": 0,
+            "recall": 0.0
+          },
+          "vehicle_small": {
+            "total": 241,
+            "found": 0,
+            "recall": 0.0
+          },
+          "motorcycle_small": {
+            "total": 113,
+            "found": 0,
+            "recall": 0.0
+          }
+        }
+      },
+      "by_weather": {
+        "clear": {
+          "images": 64,
+          "instances": 168,
+          "operating_point": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 168,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "mAP50": 0.2184229169239975,
+          "mAP50_95": 0.10957042993320679,
+          "classes": {
+            "vehicle": {
+              "targets": 123,
+              "precision": 0.0,
+              "recall": 0.0,
+              "AP50": 0.436845833847995,
+              "AP50_95": 0.21914085986641357
+            },
+            "motorcycle": {
+              "targets": 45,
+              "precision": 0.0,
+              "recall": 0.0,
+              "AP50": 0.0,
+              "AP50_95": 0.0
+            }
+          },
+          "size_recall": {
+            "vehicle_resolved": {
+              "total": 46,
+              "found": 0,
+              "recall": 0.0
+            },
+            "vehicle_small": {
+              "total": 77,
+              "found": 0,
+              "recall": 0.0
+            },
+            "motorcycle_resolved": {
+              "total": 17,
+              "found": 0,
+              "recall": 0.0
+            },
+            "motorcycle_small": {
+              "total": 28,
+              "found": 0,
+              "recall": 0.0
+            }
+          }
+        },
+        "cloudy": {
+          "images": 32,
+          "instances": 73,
+          "operating_point": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 72,
+            "precision": 1.0,
+            "recall": 0.0136986301369863
+          },
+          "mAP50": 0.17484397421066386,
+          "mAP50_95": 0.10349523250287676,
+          "classes": {
+            "vehicle": {
+              "targets": 40,
+              "precision": 1.0,
+              "recall": 0.025,
+              "AP50": 0.3496879484213277,
+              "AP50_95": 0.20699046500575352
+            },
+            "motorcycle": {
+              "targets": 33,
+              "precision": 0.0,
+              "recall": 0.0,
+              "AP50": 0.0,
+              "AP50_95": 0.0
+            }
+          },
+          "size_recall": {
+            "vehicle_resolved": {
+              "total": 20,
+              "found": 1,
+              "recall": 0.05
+            },
+            "motorcycle_small": {
+              "total": 17,
+              "found": 0,
+              "recall": 0.0
+            },
+            "motorcycle_resolved": {
+              "total": 16,
+              "found": 0,
+              "recall": 0.0
+            },
+            "vehicle_small": {
+              "total": 20,
+              "found": 0,
+              "recall": 0.0
+            }
+          }
+        },
+        "sunset": {
+          "images": 32,
+          "instances": 75,
+          "operating_point": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 72,
+            "precision": 1.0,
+            "recall": 0.04
+          },
+          "mAP50": 0.24558583044519788,
+          "mAP50_95": 0.12673049321921573,
+          "classes": {
+            "vehicle": {
+              "targets": 58,
+              "precision": 1.0,
+              "recall": 0.05172413793103448,
+              "AP50": 0.49117166089039577,
+              "AP50_95": 0.25346098643843146
+            },
+            "motorcycle": {
+              "targets": 17,
+              "precision": 0.0,
+              "recall": 0.0,
+              "AP50": 0.0,
+              "AP50_95": 0.0
+            }
+          },
+          "size_recall": {
+            "motorcycle_small": {
+              "total": 8,
+              "found": 0,
+              "recall": 0.0
+            },
+            "vehicle_small": {
+              "total": 36,
+              "found": 0,
+              "recall": 0.0
+            },
+            "vehicle_resolved": {
+              "total": 22,
+              "found": 3,
+              "recall": 0.13636363636363635
+            },
+            "motorcycle_resolved": {
+              "total": 9,
+              "found": 0,
+              "recall": 0.0
+            }
+          }
+        },
+        "night": {
+          "images": 128,
+          "instances": 309,
+          "operating_point": {
+            "tp": 16,
+            "fp": 0,
+            "fn": 293,
+            "precision": 1.0,
+            "recall": 0.05177993527508091
+          },
+          "mAP50": 0.1765159216505978,
+          "mAP50_95": 0.10422656380982069,
+          "classes": {
+            "vehicle": {
+              "targets": 207,
+              "precision": 1.0,
+              "recall": 0.07729468599033816,
+              "AP50": 0.3530318433011956,
+              "AP50_95": 0.20845312761964138
+            },
+            "motorcycle": {
+              "targets": 102,
+              "precision": 0.0,
+              "recall": 0.0,
+              "AP50": 0.0,
+              "AP50_95": 0.0
+            }
+          },
+          "size_recall": {
+            "vehicle_resolved": {
+              "total": 99,
+              "found": 16,
+              "recall": 0.16161616161616163
+            },
+            "motorcycle_resolved": {
+              "total": 42,
+              "found": 0,
+              "recall": 0.0
+            },
+            "vehicle_small": {
+              "total": 108,
+              "found": 0,
+              "recall": 0.0
+            },
+            "motorcycle_small": {
+              "total": 60,
+              "found": 0,
+              "recall": 0.0
+            }
+          }
+        }
+      },
+      "latency_ms": {
+        "median": 24.41965001344215,
+        "p95": 28.53767499618698,
+        "max": 53.979899996193126
+      }
+    },
+    "validation": {
+      "split": "val",
+      "confidence": 0.25,
+      "iou": 0.5,
+      "seed_split": "scene-disjoint",
+      "model_sha256": "90fb0f82a7670a9641ceb9fe8959ca9453e7b9382a224130417a9fc072b2725f",
+      "threads": 4,
+      "overall": {
+        "images": 256,
+        "instances": 625,
+        "operating_point": {
+          "tp": 580,
+          "fp": 42,
+          "fn": 45,
+          "precision": 0.932475884244373,
+          "recall": 0.928
+        },
+        "mAP50": 0.9469758509493339,
+        "mAP50_95": 0.6842655808973404,
+        "classes": {
+          "vehicle": {
+            "targets": 428,
+            "precision": 0.9259259259259259,
+            "recall": 0.9345794392523364,
+            "AP50": 0.9518981240508735,
+            "AP50_95": 0.7211200194167934
+          },
+          "motorcycle": {
+            "targets": 197,
+            "precision": 0.9473684210526315,
+            "recall": 0.9137055837563451,
+            "AP50": 0.9420535778477943,
+            "AP50_95": 0.6474111423778873
+          }
+        },
+        "size_recall": {
+          "vehicle_resolved": {
+            "total": 187,
+            "found": 184,
+            "recall": 0.983957219251337
+          },
+          "motorcycle_resolved": {
+            "total": 84,
+            "found": 83,
+            "recall": 0.9880952380952381
+          },
+          "vehicle_small": {
+            "total": 241,
+            "found": 216,
+            "recall": 0.8962655601659751
+          },
+          "motorcycle_small": {
+            "total": 113,
+            "found": 97,
+            "recall": 0.8584070796460177
+          }
+        }
+      },
+      "by_weather": {
+        "clear": {
+          "images": 64,
+          "instances": 168,
+          "operating_point": {
+            "tp": 154,
+            "fp": 20,
+            "fn": 14,
+            "precision": 0.8850574712643678,
+            "recall": 0.9166666666666666
+          },
+          "mAP50": 0.941811320756961,
+          "mAP50_95": 0.6628826780444561,
+          "classes": {
+            "vehicle": {
+              "targets": 123,
+              "precision": 0.889763779527559,
+              "recall": 0.9186991869918699,
+              "AP50": 0.9313326892541558,
+              "AP50_95": 0.7039323420464219
+            },
+            "motorcycle": {
+              "targets": 45,
+              "precision": 0.8723404255319149,
+              "recall": 0.9111111111111111,
+              "AP50": 0.9522899522597661,
+              "AP50_95": 0.6218330140424903
+            }
+          },
+          "size_recall": {
+            "vehicle_resolved": {
+              "total": 46,
+              "found": 46,
+              "recall": 1.0
+            },
+            "vehicle_small": {
+              "total": 77,
+              "found": 67,
+              "recall": 0.8701298701298701
+            },
+            "motorcycle_resolved": {
+              "total": 17,
+              "found": 17,
+              "recall": 1.0
+            },
+            "motorcycle_small": {
+              "total": 28,
+              "found": 24,
+              "recall": 0.8571428571428571
+            }
+          }
+        },
+        "cloudy": {
+          "images": 32,
+          "instances": 73,
+          "operating_point": {
+            "tp": 71,
+            "fp": 1,
+            "fn": 2,
+            "precision": 0.9861111111111112,
+            "recall": 0.9726027397260274
+          },
+          "mAP50": 0.9769248306409588,
+          "mAP50_95": 0.7483994951244904,
+          "classes": {
+            "vehicle": {
+              "targets": 40,
+              "precision": 1.0,
+              "recall": 1.0,
+              "AP50": 1.0,
+              "AP50_95": 0.8335959766669518
+            },
+            "motorcycle": {
+              "targets": 33,
+              "precision": 0.96875,
+              "recall": 0.9393939393939394,
+              "AP50": 0.9538496612819175,
+              "AP50_95": 0.663203013582029
+            }
+          },
+          "size_recall": {
+            "vehicle_resolved": {
+              "total": 20,
+              "found": 20,
+              "recall": 1.0
+            },
+            "motorcycle_small": {
+              "total": 17,
+              "found": 15,
+              "recall": 0.8823529411764706
+            },
+            "motorcycle_resolved": {
+              "total": 16,
+              "found": 16,
+              "recall": 1.0
+            },
+            "vehicle_small": {
+              "total": 20,
+              "found": 20,
+              "recall": 1.0
+            }
+          }
+        },
+        "sunset": {
+          "images": 32,
+          "instances": 75,
+          "operating_point": {
+            "tp": 70,
+            "fp": 3,
+            "fn": 5,
+            "precision": 0.958904109589041,
+            "recall": 0.9333333333333333
+          },
+          "mAP50": 0.9755740618010414,
+          "mAP50_95": 0.7094286954185411,
+          "classes": {
+            "vehicle": {
+              "targets": 58,
+              "precision": 0.9482758620689655,
+              "recall": 0.9482758620689655,
+              "AP50": 0.9544484536350862,
+              "AP50_95": 0.7294184469426928
+            },
+            "motorcycle": {
+              "targets": 17,
+              "precision": 1.0,
+              "recall": 0.8823529411764706,
+              "AP50": 0.9966996699669967,
+              "AP50_95": 0.6894389438943894
+            }
+          },
+          "size_recall": {
+            "motorcycle_small": {
+              "total": 8,
+              "found": 6,
+              "recall": 0.75
+            },
+            "vehicle_small": {
+              "total": 36,
+              "found": 33,
+              "recall": 0.9166666666666666
+            },
+            "vehicle_resolved": {
+              "total": 22,
+              "found": 22,
+              "recall": 1.0
+            },
+            "motorcycle_resolved": {
+              "total": 9,
+              "found": 9,
+              "recall": 1.0
+            }
+          }
+        },
+        "night": {
+          "images": 128,
+          "instances": 309,
+          "operating_point": {
+            "tp": 285,
+            "fp": 18,
+            "fn": 24,
+            "precision": 0.9405940594059405,
+            "recall": 0.9223300970873787
+          },
+          "mAP50": 0.941487050910515,
+          "mAP50_95": 0.6782699951609046,
+          "classes": {
+            "vehicle": {
+              "targets": 207,
+              "precision": 0.927536231884058,
+              "recall": 0.927536231884058,
+              "AP50": 0.9500873426555123,
+              "AP50_95": 0.7086210883286841
+            },
+            "motorcycle": {
+              "targets": 102,
+              "precision": 0.96875,
+              "recall": 0.9117647058823529,
+              "AP50": 0.9328867591655177,
+              "AP50_95": 0.6479189019931251
+            }
+          },
+          "size_recall": {
+            "vehicle_resolved": {
+              "total": 99,
+              "found": 96,
+              "recall": 0.9696969696969697
+            },
+            "motorcycle_resolved": {
+              "total": 42,
+              "found": 41,
+              "recall": 0.9761904761904762
+            },
+            "vehicle_small": {
+              "total": 108,
+              "found": 96,
+              "recall": 0.8888888888888888
+            },
+            "motorcycle_small": {
+              "total": 60,
+              "found": 52,
+              "recall": 0.8666666666666667
+            }
+          }
+        }
+      },
+      "latency_ms": {
+        "median": 15.63769999484066,
+        "p95": 17.824624992499594,
+        "max": 19.115100003546104
+      }
+    },
+    "untouched_test": {
+      "split": "test",
+      "confidence": 0.25,
+      "iou": 0.5,
+      "seed_split": "scene-disjoint",
+      "model_sha256": "90fb0f82a7670a9641ceb9fe8959ca9453e7b9382a224130417a9fc072b2725f",
+      "threads": 4,
+      "overall": {
+        "images": 384,
+        "instances": 969,
+        "operating_point": {
+          "tp": 890,
+          "fp": 92,
+          "fn": 79,
+          "precision": 0.9063136456211812,
+          "recall": 0.9184726522187823
+        },
+        "mAP50": 0.9364560689439884,
+        "mAP50_95": 0.6854410425914303,
+        "classes": {
+          "vehicle": {
+            "targets": 673,
+            "precision": 0.8984034833091437,
+            "recall": 0.9197622585438335,
+            "AP50": 0.9320495870424151,
+            "AP50_95": 0.6993240352605428
+          },
+          "motorcycle": {
+            "targets": 296,
+            "precision": 0.9249146757679181,
+            "recall": 0.9155405405405406,
+            "AP50": 0.9408625508455616,
+            "AP50_95": 0.6715580499223178
+          }
+        },
+        "size_recall": {
+          "vehicle_resolved": {
+            "total": 259,
+            "found": 256,
+            "recall": 0.9884169884169884
+          },
+          "motorcycle_small": {
+            "total": 157,
+            "found": 132,
+            "recall": 0.8407643312101911
+          },
+          "motorcycle_resolved": {
+            "total": 139,
+            "found": 139,
+            "recall": 1.0
+          },
+          "vehicle_small": {
+            "total": 414,
+            "found": 363,
+            "recall": 0.8768115942028986
+          }
+        }
+      },
+      "by_weather": {
+        "clear": {
+          "images": 64,
+          "instances": 157,
+          "operating_point": {
+            "tp": 144,
+            "fp": 20,
+            "fn": 13,
+            "precision": 0.8780487804878049,
+            "recall": 0.9171974522292994
+          },
+          "mAP50": 0.9364585262105496,
+          "mAP50_95": 0.6706286236243326,
+          "classes": {
+            "vehicle": {
+              "targets": 120,
+              "precision": 0.8661417322834646,
+              "recall": 0.9166666666666666,
+              "AP50": 0.9244110563106525,
+              "AP50_95": 0.70056828810499
+            },
+            "motorcycle": {
+              "targets": 37,
+              "precision": 0.918918918918919,
+              "recall": 0.918918918918919,
+              "AP50": 0.9485059961104468,
+              "AP50_95": 0.6406889591436753
+            }
+          },
+          "size_recall": {
+            "vehicle_resolved": {
+              "total": 45,
+              "found": 43,
+              "recall": 0.9555555555555556
+            },
+            "motorcycle_small": {
+              "total": 22,
+              "found": 19,
+              "recall": 0.8636363636363636
+            },
+            "vehicle_small": {
+              "total": 75,
+              "found": 67,
+              "recall": 0.8933333333333333
+            },
+            "motorcycle_resolved": {
+              "total": 15,
+              "found": 15,
+              "recall": 1.0
+            }
+          }
+        },
+        "cloudy": {
+          "images": 64,
+          "instances": 161,
+          "operating_point": {
+            "tp": 147,
+            "fp": 13,
+            "fn": 14,
+            "precision": 0.91875,
+            "recall": 0.9130434782608695
+          },
+          "mAP50": 0.9292291408917441,
+          "mAP50_95": 0.6996832634948954,
+          "classes": {
+            "vehicle": {
+              "targets": 108,
+              "precision": 0.9009009009009009,
+              "recall": 0.9259259259259259,
+              "AP50": 0.9439959229561539,
+              "AP50_95": 0.689954231613688
+            },
+            "motorcycle": {
+              "targets": 53,
+              "precision": 0.9591836734693877,
+              "recall": 0.8867924528301887,
+              "AP50": 0.9144623588273345,
+              "AP50_95": 0.7094122953761028
+            }
+          },
+          "size_recall": {
+            "motorcycle_resolved": {
+              "total": 30,
+              "found": 30,
+              "recall": 1.0
+            },
+            "vehicle_small": {
+              "total": 67,
+              "found": 59,
+              "recall": 0.8805970149253731
+            },
+            "motorcycle_small": {
+              "total": 23,
+              "found": 17,
+              "recall": 0.7391304347826086
+            },
+            "vehicle_resolved": {
+              "total": 41,
+              "found": 41,
+              "recall": 1.0
+            }
+          }
+        },
+        "sunset": {
+          "images": 64,
+          "instances": 168,
+          "operating_point": {
+            "tp": 151,
+            "fp": 19,
+            "fn": 17,
+            "precision": 0.888235294117647,
+            "recall": 0.8988095238095238
+          },
+          "mAP50": 0.9321362132694384,
+          "mAP50_95": 0.6682897703715485,
+          "classes": {
+            "vehicle": {
+              "targets": 103,
+              "precision": 0.8857142857142857,
+              "recall": 0.9029126213592233,
+              "AP50": 0.9380072508989963,
+              "AP50_95": 0.6794049597745195
+            },
+            "motorcycle": {
+              "targets": 65,
+              "precision": 0.8923076923076924,
+              "recall": 0.8923076923076924,
+              "AP50": 0.9262651756398805,
+              "AP50_95": 0.6571745809685773
+            }
+          },
+          "size_recall": {
+            "motorcycle_resolved": {
+              "total": 25,
+              "found": 25,
+              "recall": 1.0
+            },
+            "vehicle_small": {
+              "total": 71,
+              "found": 61,
+              "recall": 0.8591549295774648
+            },
+            "motorcycle_small": {
+              "total": 40,
+              "found": 33,
+              "recall": 0.825
+            },
+            "vehicle_resolved": {
+              "total": 32,
+              "found": 32,
+              "recall": 1.0
+            }
+          }
+        },
+        "night": {
+          "images": 192,
+          "instances": 483,
+          "operating_point": {
+            "tp": 448,
+            "fp": 40,
+            "fn": 35,
+            "precision": 0.9180327868852459,
+            "recall": 0.927536231884058
+          },
+          "mAP50": 0.9433293017461657,
+          "mAP50_95": 0.6919060699810254,
+          "classes": {
+            "vehicle": {
+              "targets": 342,
+              "precision": 0.9132947976878613,
+              "recall": 0.9239766081871345,
+              "AP50": 0.9332689584350642,
+              "AP50_95": 0.708258059179615
+            },
+            "motorcycle": {
+              "targets": 141,
+              "precision": 0.9295774647887324,
+              "recall": 0.9361702127659575,
+              "AP50": 0.9533896450572673,
+              "AP50_95": 0.6755540807824358
+            }
+          },
+          "size_recall": {
+            "vehicle_resolved": {
+              "total": 141,
+              "found": 140,
+              "recall": 0.9929078014184397
+            },
+            "motorcycle_small": {
+              "total": 72,
+              "found": 63,
+              "recall": 0.875
+            },
+            "motorcycle_resolved": {
+              "total": 69,
+              "found": 69,
+              "recall": 1.0
+            },
+            "vehicle_small": {
+              "total": 201,
+              "found": 176,
+              "recall": 0.8756218905472637
+            }
+          }
+        }
+      },
+      "latency_ms": {
+        "median": 16.688200004864484,
+        "p95": 18.81338999519357,
+        "max": 21.976999996695668
+      }
+    },
+    "fusion_operating_point": {
+      "val": {
+        "all": {
+          "images": 256,
+          "instances": 625,
+          "operating_point": {
+            "tp": 527,
+            "fp": 7,
+            "fn": 98,
+            "precision": 0.9868913857677902,
+            "recall": 0.8432
+          },
+          "mAP50": 0.9469758509493339,
+          "mAP50_95": 0.6842655808973404,
+          "classes": {
+            "vehicle": {
+              "targets": 428,
+              "precision": 0.9841688654353562,
+              "recall": 0.8714953271028038,
+              "AP50": 0.9518981240508735,
+              "AP50_95": 0.7211200194167934
+            },
+            "motorcycle": {
+              "targets": 197,
+              "precision": 0.9935483870967742,
+              "recall": 0.7817258883248731,
+              "AP50": 0.9420535778477943,
+              "AP50_95": 0.6474111423778873
+            }
+          },
+          "size_recall": {
+            "vehicle_resolved": {
+              "total": 187,
+              "found": 183,
+              "recall": 0.9786096256684492
+            },
+            "motorcycle_resolved": {
+              "total": 84,
+              "found": 82,
+              "recall": 0.9761904761904762
+            },
+            "vehicle_small": {
+              "total": 241,
+              "found": 190,
+              "recall": 0.7883817427385892
+            },
+            "motorcycle_small": {
+              "total": 113,
+              "found": 72,
+              "recall": 0.6371681415929203
+            }
+          }
+        },
+        "night": {
+          "images": 128,
+          "instances": 309,
+          "operating_point": {
+            "tp": 262,
+            "fp": 5,
+            "fn": 47,
+            "precision": 0.9812734082397003,
+            "recall": 0.8478964401294499
+          },
+          "mAP50": 0.941487050910515,
+          "mAP50_95": 0.6782699951609046,
+          "classes": {
+            "vehicle": {
+              "targets": 207,
+              "precision": 0.978021978021978,
+              "recall": 0.8599033816425121,
+              "AP50": 0.9500873426555123,
+              "AP50_95": 0.7086210883286841
+            },
+            "motorcycle": {
+              "targets": 102,
+              "precision": 0.9882352941176471,
+              "recall": 0.8235294117647058,
+              "AP50": 0.9328867591655177,
+              "AP50_95": 0.6479189019931251
+            }
+          },
+          "size_recall": {
+            "vehicle_resolved": {
+              "total": 99,
+              "found": 96,
+              "recall": 0.9696969696969697
+            },
+            "motorcycle_resolved": {
+              "total": 42,
+              "found": 41,
+              "recall": 0.9761904761904762
+            },
+            "vehicle_small": {
+              "total": 108,
+              "found": 82,
+              "recall": 0.7592592592592593
+            },
+            "motorcycle_small": {
+              "total": 60,
+              "found": 43,
+              "recall": 0.7166666666666667
+            }
+          }
+        }
+      },
+      "test": {
+        "all": {
+          "images": 384,
+          "instances": 969,
+          "operating_point": {
+            "tp": 801,
+            "fp": 19,
+            "fn": 168,
+            "precision": 0.9768292682926829,
+            "recall": 0.826625386996904
+          },
+          "mAP50": 0.9364560689439884,
+          "mAP50_95": 0.6854410425914303,
+          "classes": {
+            "vehicle": {
+              "targets": 673,
+              "precision": 0.9775862068965517,
+              "recall": 0.8424962852897474,
+              "AP50": 0.9320495870424151,
+              "AP50_95": 0.6993240352605428
+            },
+            "motorcycle": {
+              "targets": 296,
+              "precision": 0.975,
+              "recall": 0.7905405405405406,
+              "AP50": 0.9408625508455616,
+              "AP50_95": 0.6715580499223178
+            }
+          },
+          "size_recall": {
+            "vehicle_resolved": {
+              "total": 259,
+              "found": 255,
+              "recall": 0.9845559845559846
+            },
+            "motorcycle_small": {
+              "total": 157,
+              "found": 95,
+              "recall": 0.6050955414012739
+            },
+            "motorcycle_resolved": {
+              "total": 139,
+              "found": 139,
+              "recall": 1.0
+            },
+            "vehicle_small": {
+              "total": 414,
+              "found": 312,
+              "recall": 0.7536231884057971
+            }
+          }
+        },
+        "night": {
+          "images": 192,
+          "instances": 483,
+          "operating_point": {
+            "tp": 413,
+            "fp": 7,
+            "fn": 70,
+            "precision": 0.9833333333333333,
+            "recall": 0.855072463768116
+          },
+          "mAP50": 0.9433293017461657,
+          "mAP50_95": 0.6919060699810254,
+          "classes": {
+            "vehicle": {
+              "targets": 342,
+              "precision": 0.9801980198019802,
+              "recall": 0.868421052631579,
+              "AP50": 0.9332689584350642,
+              "AP50_95": 0.708258059179615
+            },
+            "motorcycle": {
+              "targets": 141,
+              "precision": 0.9914529914529915,
+              "recall": 0.8226950354609929,
+              "AP50": 0.9533896450572673,
+              "AP50_95": 0.6755540807824358
+            }
+          },
+          "size_recall": {
+            "vehicle_resolved": {
+              "total": 141,
+              "found": 140,
+              "recall": 0.9929078014184397
+            },
+            "motorcycle_small": {
+              "total": 72,
+              "found": 47,
+              "recall": 0.6527777777777778
+            },
+            "motorcycle_resolved": {
+              "total": 69,
+              "found": 69,
+              "recall": 1.0
+            },
+            "vehicle_small": {
+              "total": 201,
+              "found": 157,
+              "recall": 0.7810945273631841
+            }
+          }
+        }
+      }
+    },
+    "measurement": "2D visible boxes before runtime ground/road filtering; AP from confidence>=.001; operational IoU=.5"
+  },
+  "inference_benchmark": {
+    "unit": "ms",
+    "scope": "RGB letterbox, CPU inference, decoding and NMS",
+    "results": [
+      {
+        "threads": 1,
+        "samples": 160,
+        "median": 18.977549989358522,
+        "p95": 42.30318999761947
+      },
+      {
+        "threads": 2,
+        "samples": 160,
+        "median": 25.87389999825973,
+        "p95": 29.607045000011563
+      },
+      {
+        "threads": 4,
+        "samples": 160,
+        "median": 17.118449992267415,
+        "p95": 18.620269985694904
+      }
+    ]
+  },
+  "deployment": {
+    "default_enabled": true,
+    "default_mode": "confirmed",
+    "confidence": 0.25,
+    "planner": "Camera-only short horizon passing and corner control",
+    "maximum_command_kmh": 100,
+    "weights_unchanged": true,
+    "reinforcement_learning": false,
+    "runtime_files_sha256": {
+      "driving.py": "d51dc9dff4c658e3781234911e5dc19de8f43f49ca904026cdbb90dbeeb2f601",
+      "lane_planner.py": "df7bb3dd342a15819d459196d287df76fe09c1601de3ecbe8a0c57a4ef98175e",
+      "corridor_planner.py": "aaf08d9653551af7a00cc219c4508ebf8766276047457799d21f673faaec270d",
+      "motion_planner.py": "73945a25eb55406c0673181b24efca9db9c3f9db3847cd2c131069cbe0efee3d",
+      "road_pose.py": "cab1b495b0baba38292da7774c9fd4acde161be59bd09c6886765e057cf4050d",
+      "road_markings.py": "3e34cfa11d42b366b532136a0bd84e8dd4f107e760531f565762cf222cef641c",
+      "road_surface.py": "4f4db71530b7141836fcda8c54b7b15161794c578d81463eb90a73cc3d4a3c71",
+      "vehicle_geometry.py": "629217c63c547e62f029ca80e6971155e0e9f6daf74a80daad31f39fb247c2cd",
+      "controller.py": "20ebded1f93e29de0639ac9d3787734650b2c9d092a62139114bb99a5a98036d",
+      "detector.py": "0ca2f056c9853a5a946c48ee8134f0782106404c586bb5f02196e9d8112df5a8",
+      "models/vehicle_night_yolo11n.onnx": "90fb0f82a7670a9641ceb9fe8959ca9453e7b9382a224130417a9fc072b2725f"
+    }
+  },
+  "protected_sources_unchanged": {
+    "method": "Compared against before_lane100_20261203 submission ZIP",
+    "files_sha256": {
+      "launch.py": "c30da69a755dd79e52bc6814d3b06946a519505f8eaf00ea2b47875da4b67f44",
+      "env/assignment3_camera.py": "1c86857ff9d5113b2b4a1f842154e7f6d1314a44780a7f2809f44706b3121e02",
+      "env/assignment3_scene.py": "fb25506c67897e754c8d3fcc9afbebaf803b0128aaee1e7808e1eba55ab6d117",
+      "env/assignment3_sim.py": "1910d5fbeeffe53c1bf04468cca7af1bf5bc0ea900065f7f788ca978198e3cff",
+      "env/local.py": "4bd9c204723b2e93d3d9e8c958527db8cacaf58b7c7a9aee2ff7d4cd96b2f914",
+      "env/local_controller.py": "92580ff6bf6e063fe1955fb3304e3bce1b1c33f47c1a2e641bb42c42d2d4f309",
+      "models/vehicle_night_yolo11n.onnx": "90fb0f82a7670a9641ceb9fe8959ca9453e7b9382a224130417a9fc072b2725f"
+    }
+  },
+  "limitations": [
+    "Fixed maps were used for controller development, not an independent driving safety test.",
+    "Object detection metrics describe the frozen raw detector and exclude controller appearance filtering; they do not establish collision-free control.",
+    "Occlusion, clipped boxes, near-field position errors and sharp bends can still cause contacts.",
+    "Synchronous development evaluations and asynchronous launcher runs have different timing."
+  ],
+  "historical_previous_deployment": {
+    "deployment": {
+      "default_mode": "legacy",
+      "nn_runtime": "onnxruntime 1.20.1 CPU, four threads",
+      "neural_bike_confidence": 0.55,
+      "daytime": "legacy camera geometry",
+      "nighttime": "legacy; learned modes available explicitly",
+      "opt_in": "ASSIGNMENT3_USE_DETECTOR=1, ASSIGNMENT3_DETECTOR_MODE=night",
+      "decision": "Keep legacy default: improved detector AP did not demonstrate fewer collisions in official asynchronous runs.",
+      "inputs": [
+        "RGB",
+        "current speed",
+        "current steering",
+        "public frame time"
+      ]
+    },
+    "driving": {
+      "method": "provided simulator physics50Hz/control16.7Hz, complete runs including failures",
+      "summary": {
+        "runs": 8,
+        "completed": 8,
+        "collisions": 4,
+        "violations": 1,
+        "mean_lane_reward": 96.77887176403507
+      },
+      "results": [
+        {
+          "seed": 0,
+          "weather": "sunset",
+          "metrics": {
+            "progress": 100.0,
+            "center": 32.51094896975669,
+            "elapsed": 160.84,
+            "lap_time": 160.84,
+            "lap_finished": true,
+            "completed_laps": 1,
+            "target_laps": 1,
+            "lap_times": [
+              160.84
+            ],
+            "lane_reward": 98.80907378760875,
+            "collision_count": 1,
+            "traffic_violations": 0,
+            "lane_departure": false,
+            "off_road_seconds": 0.0,
+            "stopped_seconds": 0.0,
+            "lane_departure_timeout": false,
+            "termination_reason": "finished"
+          },
+          "detector": "legacy",
+          "detector_settings": null,
+          "policy_sha256": "1f053e5fd14eda4247bb7d07e7c2fa92a6bf7e5de726d932bf8ca2569af124ad",
+          "control_stride": 3,
+          "policy_files_sha256": {
+            "driving.py": "1f053e5fd14eda4247bb7d07e7c2fa92a6bf7e5de726d932bf8ca2569af124ad",
+            "vehicle_geometry.py": "090d4ddbf6b1fb70dbd25bb4df27d72a44bde667b3ab5253e8b057c3d1c4502c",
+            "controller.py": "68910aa90dca363514c9b029875e5e969c859c777927182055bf8076133d790f"
+          },
+          "development_stop_on_collision": false,
+          "latency_ms": {
+            "median": 16.77460002247244,
+            "p95": 20.72179998503998
+          }
+        },
+        {
+          "seed": 1,
+          "weather": "cloudy",
+          "metrics": {
+            "progress": 100.0,
+            "center": 32.51632757955486,
+            "elapsed": 150.6,
+            "lap_time": 150.6,
+            "lap_finished": true,
+            "completed_laps": 1,
+            "target_laps": 1,
+            "lap_times": [
+              150.6
+            ],
+            "lane_reward": 93.39026818719515,
+            "collision_count": 0,
+            "traffic_violations": 0,
+            "lane_departure": false,
+            "off_road_seconds": 0.0,
+            "stopped_seconds": 0.0,
+            "lane_departure_timeout": false,
+            "termination_reason": "finished"
+          },
+          "detector": "legacy",
+          "detector_settings": null,
+          "policy_sha256": "1f053e5fd14eda4247bb7d07e7c2fa92a6bf7e5de726d932bf8ca2569af124ad",
+          "control_stride": 3,
+          "policy_files_sha256": {
+            "driving.py": "1f053e5fd14eda4247bb7d07e7c2fa92a6bf7e5de726d932bf8ca2569af124ad",
+            "vehicle_geometry.py": "090d4ddbf6b1fb70dbd25bb4df27d72a44bde667b3ab5253e8b057c3d1c4502c",
+            "controller.py": "68910aa90dca363514c9b029875e5e969c859c777927182055bf8076133d790f"
+          },
+          "development_stop_on_collision": false,
+          "latency_ms": {
+            "median": 16.023499993025325,
+            "p95": 18.442984991997946
+          }
+        },
+        {
+          "seed": 3,
+          "weather": "night",
+          "metrics": {
+            "progress": 100.0,
+            "center": 38.23947376310739,
+            "elapsed": 167.68,
+            "lap_time": 167.68,
+            "lap_finished": true,
+            "completed_laps": 1,
+            "target_laps": 1,
+            "lap_times": [
+              167.68
+            ],
+            "lane_reward": 97.25956976524415,
+            "collision_count": 2,
+            "traffic_violations": 0,
+            "lane_departure": false,
+            "off_road_seconds": 0.0,
+            "stopped_seconds": 0.0,
+            "lane_departure_timeout": false,
+            "termination_reason": "finished"
+          },
+          "detector": "legacy",
+          "detector_settings": null,
+          "policy_sha256": "1f053e5fd14eda4247bb7d07e7c2fa92a6bf7e5de726d932bf8ca2569af124ad",
+          "control_stride": 3,
+          "policy_files_sha256": {
+            "driving.py": "1f053e5fd14eda4247bb7d07e7c2fa92a6bf7e5de726d932bf8ca2569af124ad",
+            "vehicle_geometry.py": "090d4ddbf6b1fb70dbd25bb4df27d72a44bde667b3ab5253e8b057c3d1c4502c",
+            "controller.py": "68910aa90dca363514c9b029875e5e969c859c777927182055bf8076133d790f"
+          },
+          "development_stop_on_collision": false,
+          "latency_ms": {
+            "median": 20.426600007340312,
+            "p95": 25.623619990074076
+          }
+        },
+        {
+          "seed": 4,
+          "weather": "clear",
+          "metrics": {
+            "progress": 100.0,
+            "center": 32.16904534790076,
+            "elapsed": 175.98,
+            "lap_time": 175.98,
+            "lap_finished": true,
+            "completed_laps": 1,
+            "target_laps": 1,
+            "lap_times": [
+              175.98
+            ],
+            "lane_reward": 96.93592870163428,
+            "collision_count": 0,
+            "traffic_violations": 0,
+            "lane_departure": false,
+            "off_road_seconds": 0.0,
+            "stopped_seconds": 0.0,
+            "lane_departure_timeout": false,
+            "termination_reason": "finished"
+          },
+          "detector": "legacy",
+          "detector_settings": null,
+          "policy_sha256": "1f053e5fd14eda4247bb7d07e7c2fa92a6bf7e5de726d932bf8ca2569af124ad",
+          "control_stride": 3,
+          "policy_files_sha256": {
+            "driving.py": "1f053e5fd14eda4247bb7d07e7c2fa92a6bf7e5de726d932bf8ca2569af124ad",
+            "vehicle_geometry.py": "090d4ddbf6b1fb70dbd25bb4df27d72a44bde667b3ab5253e8b057c3d1c4502c",
+            "controller.py": "68910aa90dca363514c9b029875e5e969c859c777927182055bf8076133d790f"
+          },
+          "development_stop_on_collision": false,
+          "latency_ms": {
+            "median": 16.42650002031587,
+            "p95": 19.1906200023368
+          }
+        },
+        {
+          "seed": 10,
+          "weather": "clear",
+          "metrics": {
+            "progress": 100.0,
+            "center": 38.813153161458395,
+            "elapsed": 209.06,
+            "lap_time": 209.06,
+            "lap_finished": true,
+            "completed_laps": 1,
+            "target_laps": 1,
+            "lap_times": [
+              209.06
+            ],
+            "lane_reward": 96.96324464005163,
+            "collision_count": 0,
+            "traffic_violations": 0,
+            "lane_departure": false,
+            "off_road_seconds": 0.0,
+            "stopped_seconds": 0.0,
+            "lane_departure_timeout": false,
+            "termination_reason": "finished"
+          },
+          "detector": "legacy",
+          "detector_settings": null,
+          "policy_sha256": "1f053e5fd14eda4247bb7d07e7c2fa92a6bf7e5de726d932bf8ca2569af124ad",
+          "control_stride": 3,
+          "policy_files_sha256": {
+            "driving.py": "1f053e5fd14eda4247bb7d07e7c2fa92a6bf7e5de726d932bf8ca2569af124ad",
+            "vehicle_geometry.py": "090d4ddbf6b1fb70dbd25bb4df27d72a44bde667b3ab5253e8b057c3d1c4502c",
+            "controller.py": "68910aa90dca363514c9b029875e5e969c859c777927182055bf8076133d790f"
+          },
+          "development_stop_on_collision": false,
+          "latency_ms": {
+            "median": 16.52420000755228,
+            "p95": 20.5381799954921
+          }
+        },
+        {
+          "seed": 11,
+          "weather": "cloudy",
+          "metrics": {
+            "progress": 100.0,
+            "center": 33.32105429804844,
+            "elapsed": 151.12,
+            "lap_time": 151.12,
+            "lap_finished": true,
+            "completed_laps": 1,
+            "target_laps": 1,
+            "lap_times": [
+              151.12
+            ],
+            "lane_reward": 95.49289793775152,
+            "collision_count": 0,
+            "traffic_violations": 1,
+            "lane_departure": false,
+            "off_road_seconds": 0.0,
+            "stopped_seconds": 0.0,
+            "lane_departure_timeout": false,
+            "termination_reason": "finished"
+          },
+          "detector": "legacy",
+          "detector_settings": null,
+          "policy_sha256": "1f053e5fd14eda4247bb7d07e7c2fa92a6bf7e5de726d932bf8ca2569af124ad",
+          "control_stride": 3,
+          "policy_files_sha256": {
+            "driving.py": "1f053e5fd14eda4247bb7d07e7c2fa92a6bf7e5de726d932bf8ca2569af124ad",
+            "vehicle_geometry.py": "090d4ddbf6b1fb70dbd25bb4df27d72a44bde667b3ab5253e8b057c3d1c4502c",
+            "controller.py": "68910aa90dca363514c9b029875e5e969c859c777927182055bf8076133d790f"
+          },
+          "development_stop_on_collision": false,
+          "latency_ms": {
+            "median": 15.482600021641701,
+            "p95": 19.18513998389244
+          }
+        },
+        {
+          "seed": 12,
+          "weather": "sunset",
+          "metrics": {
+            "progress": 100.0,
+            "center": 33.24805615384851,
+            "elapsed": 189.1,
+            "lap_time": 189.1,
+            "lap_finished": true,
+            "completed_laps": 1,
+            "target_laps": 1,
+            "lap_times": [
+              189.1
+            ],
+            "lane_reward": 97.85020695219676,
+            "collision_count": 0,
+            "traffic_violations": 0,
+            "lane_departure": false,
+            "off_road_seconds": 0.0,
+            "stopped_seconds": 0.0,
+            "lane_departure_timeout": false,
+            "termination_reason": "finished"
+          },
+          "detector": "legacy",
+          "detector_settings": null,
+          "policy_sha256": "1f053e5fd14eda4247bb7d07e7c2fa92a6bf7e5de726d932bf8ca2569af124ad",
+          "control_stride": 3,
+          "policy_files_sha256": {
+            "driving.py": "1f053e5fd14eda4247bb7d07e7c2fa92a6bf7e5de726d932bf8ca2569af124ad",
+            "vehicle_geometry.py": "090d4ddbf6b1fb70dbd25bb4df27d72a44bde667b3ab5253e8b057c3d1c4502c",
+            "controller.py": "68910aa90dca363514c9b029875e5e969c859c777927182055bf8076133d790f"
+          },
+          "development_stop_on_collision": false,
+          "latency_ms": {
+            "median": 16.621949995169416,
+            "p95": 19.781425003020555
+          }
+        },
+        {
+          "seed": 14,
+          "weather": "night",
+          "metrics": {
+            "progress": 100.0,
+            "center": 34.6504700117391,
+            "elapsed": 183.76,
+            "lap_time": 183.76,
+            "lap_finished": true,
+            "completed_laps": 1,
+            "target_laps": 1,
+            "lap_times": [
+              183.76
+            ],
+            "lane_reward": 97.5297841405984,
+            "collision_count": 1,
+            "traffic_violations": 0,
+            "lane_departure": false,
+            "off_road_seconds": 0.0,
+            "stopped_seconds": 0.0,
+            "lane_departure_timeout": false,
+            "termination_reason": "finished"
+          },
+          "detector": "legacy",
+          "detector_settings": null,
+          "policy_sha256": "1f053e5fd14eda4247bb7d07e7c2fa92a6bf7e5de726d932bf8ca2569af124ad",
+          "control_stride": 3,
+          "policy_files_sha256": {
+            "driving.py": "1f053e5fd14eda4247bb7d07e7c2fa92a6bf7e5de726d932bf8ca2569af124ad",
+            "vehicle_geometry.py": "090d4ddbf6b1fb70dbd25bb4df27d72a44bde667b3ab5253e8b057c3d1c4502c",
+            "controller.py": "68910aa90dca363514c9b029875e5e969c859c777927182055bf8076133d790f"
+          },
+          "development_stop_on_collision": false,
+          "latency_ms": {
+            "median": 20.64490001066588,
+            "p95": 25.74349000642542
+          }
+        }
+      ],
+      "historical_baseline_summary": {
+        "runs": 8,
+        "completed": 8,
+        "collisions": 4,
+        "violations": 1,
+        "mean_lane_reward": 96.85896274641794
+      },
+      "night_candidate": {
+        "summary": {
+          "runs": 8,
+          "completed": 8,
+          "collisions": 3,
+          "violations": 1,
+          "mean_lane_reward": 96.87329222535331
+        },
+        "results": [
+          {
+            "seed": 0,
+            "weather": "sunset",
+            "metrics": {
+              "progress": 100.0,
+              "center": 32.51094896975669,
+              "elapsed": 160.84,
+              "lap_time": 160.84,
+              "lap_finished": true,
+              "completed_laps": 1,
+              "target_laps": 1,
+              "lap_times": [
+                160.84
+              ],
+              "lane_reward": 98.80907378760875,
+              "collision_count": 1,
+              "traffic_violations": 0,
+              "lane_departure": false,
+              "off_road_seconds": 0.0,
+              "stopped_seconds": 0.0,
+              "lane_departure_timeout": false,
+              "termination_reason": "finished"
+            },
+            "detector": "night",
+            "detector_settings": {
+              "confidence": 0.55,
+              "threads": 4
+            },
+            "policy_sha256": "2e9cbf93a7aac8fb7a8b7dfb271e7a2020b9466b471df0cf115c890a39e272e5",
+            "control_stride": 3,
+            "policy_files_sha256": {
+              "driving.py": "2e9cbf93a7aac8fb7a8b7dfb271e7a2020b9466b471df0cf115c890a39e272e5",
+              "vehicle_geometry.py": "090d4ddbf6b1fb70dbd25bb4df27d72a44bde667b3ab5253e8b057c3d1c4502c",
+              "controller.py": "68910aa90dca363514c9b029875e5e969c859c777927182055bf8076133d790f",
+              "detector.py": "0ca2f056c9853a5a946c48ee8134f0782106404c586bb5f02196e9d8112df5a8",
+              "models/vehicle_night_yolo11n.onnx": "90fb0f82a7670a9641ceb9fe8959ca9453e7b9382a224130417a9fc072b2725f"
+            },
+            "development_stop_on_collision": false,
+            "latency_ms": {
+              "median": 13.993500004289672,
+              "p95": 19.695399998454377
+            }
+          },
+          {
+            "seed": 1,
+            "weather": "cloudy",
+            "metrics": {
+              "progress": 100.0,
+              "center": 32.22816176568416,
+              "elapsed": 141.5,
+              "lap_time": 141.5,
+              "lap_finished": true,
+              "completed_laps": 1,
+              "target_laps": 1,
+              "lap_times": [
+                141.5
+              ],
+              "lane_reward": 91.30439589089329,
+              "collision_count": 0,
+              "traffic_violations": 0,
+              "lane_departure": false,
+              "off_road_seconds": 0.0,
+              "stopped_seconds": 0.0,
+              "lane_departure_timeout": false,
+              "termination_reason": "finished"
+            },
+            "detector": "night",
+            "detector_settings": {
+              "confidence": 0.55,
+              "threads": 4
+            },
+            "policy_sha256": "2e9cbf93a7aac8fb7a8b7dfb271e7a2020b9466b471df0cf115c890a39e272e5",
+            "control_stride": 3,
+            "policy_files_sha256": {
+              "driving.py": "2e9cbf93a7aac8fb7a8b7dfb271e7a2020b9466b471df0cf115c890a39e272e5",
+              "vehicle_geometry.py": "090d4ddbf6b1fb70dbd25bb4df27d72a44bde667b3ab5253e8b057c3d1c4502c",
+              "controller.py": "68910aa90dca363514c9b029875e5e969c859c777927182055bf8076133d790f",
+              "detector.py": "0ca2f056c9853a5a946c48ee8134f0782106404c586bb5f02196e9d8112df5a8",
+              "models/vehicle_night_yolo11n.onnx": "90fb0f82a7670a9641ceb9fe8959ca9453e7b9382a224130417a9fc072b2725f"
+            },
+            "development_stop_on_collision": false,
+            "latency_ms": {
+              "median": 13.935200026025996,
+              "p95": 19.65339999878779
+            }
+          },
+          {
+            "seed": 3,
+            "weather": "night",
+            "metrics": {
+              "progress": 100.0,
+              "center": 36.019585773971855,
+              "elapsed": 166.72,
+              "lap_time": 166.72,
+              "lap_finished": true,
+              "completed_laps": 1,
+              "target_laps": 1,
+              "lap_times": [
+                166.72
+              ],
+              "lane_reward": 98.68340885837688,
+              "collision_count": 2,
+              "traffic_violations": 0,
+              "lane_departure": false,
+              "off_road_seconds": 0.0,
+              "stopped_seconds": 0.0,
+              "lane_departure_timeout": false,
+              "termination_reason": "finished"
+            },
+            "detector": "night",
+            "detector_settings": {
+              "confidence": 0.55,
+              "threads": 4
+            },
+            "policy_sha256": "2e9cbf93a7aac8fb7a8b7dfb271e7a2020b9466b471df0cf115c890a39e272e5",
+            "control_stride": 3,
+            "policy_files_sha256": {
+              "driving.py": "2e9cbf93a7aac8fb7a8b7dfb271e7a2020b9466b471df0cf115c890a39e272e5",
+              "vehicle_geometry.py": "090d4ddbf6b1fb70dbd25bb4df27d72a44bde667b3ab5253e8b057c3d1c4502c",
+              "controller.py": "68910aa90dca363514c9b029875e5e969c859c777927182055bf8076133d790f",
+              "detector.py": "0ca2f056c9853a5a946c48ee8134f0782106404c586bb5f02196e9d8112df5a8",
+              "models/vehicle_night_yolo11n.onnx": "90fb0f82a7670a9641ceb9fe8959ca9453e7b9382a224130417a9fc072b2725f"
+            },
+            "development_stop_on_collision": false,
+            "latency_ms": {
+              "median": 37.75680001126602,
+              "p95": 43.573279993142926
+            }
+          },
+          {
+            "seed": 4,
+            "weather": "clear",
+            "metrics": {
+              "progress": 100.0,
+              "center": 32.16904534790076,
+              "elapsed": 175.98,
+              "lap_time": 175.98,
+              "lap_finished": true,
+              "completed_laps": 1,
+              "target_laps": 1,
+              "lap_times": [
+                175.98
+              ],
+              "lane_reward": 96.93592870163428,
+              "collision_count": 0,
+              "traffic_violations": 0,
+              "lane_departure": false,
+              "off_road_seconds": 0.0,
+              "stopped_seconds": 0.0,
+              "lane_departure_timeout": false,
+              "termination_reason": "finished"
+            },
+            "detector": "night",
+            "detector_settings": {
+              "confidence": 0.55,
+              "threads": 4
+            },
+            "policy_sha256": "2e9cbf93a7aac8fb7a8b7dfb271e7a2020b9466b471df0cf115c890a39e272e5",
+            "control_stride": 3,
+            "policy_files_sha256": {
+              "driving.py": "2e9cbf93a7aac8fb7a8b7dfb271e7a2020b9466b471df0cf115c890a39e272e5",
+              "vehicle_geometry.py": "090d4ddbf6b1fb70dbd25bb4df27d72a44bde667b3ab5253e8b057c3d1c4502c",
+              "controller.py": "68910aa90dca363514c9b029875e5e969c859c777927182055bf8076133d790f",
+              "detector.py": "0ca2f056c9853a5a946c48ee8134f0782106404c586bb5f02196e9d8112df5a8",
+              "models/vehicle_night_yolo11n.onnx": "90fb0f82a7670a9641ceb9fe8959ca9453e7b9382a224130417a9fc072b2725f"
+            },
+            "development_stop_on_collision": false,
+            "latency_ms": {
+              "median": 14.123400003882125,
+              "p95": 17.545740003697574
+            }
+          },
+          {
+            "seed": 10,
+            "weather": "clear",
+            "metrics": {
+              "progress": 100.0,
+              "center": 38.813153161458395,
+              "elapsed": 209.06,
+              "lap_time": 209.06,
+              "lap_finished": true,
+              "completed_laps": 1,
+              "target_laps": 1,
+              "lap_times": [
+                209.06
+              ],
+              "lane_reward": 96.96324464005163,
+              "collision_count": 0,
+              "traffic_violations": 0,
+              "lane_departure": false,
+              "off_road_seconds": 0.0,
+              "stopped_seconds": 0.0,
+              "lane_departure_timeout": false,
+              "termination_reason": "finished"
+            },
+            "detector": "night",
+            "detector_settings": {
+              "confidence": 0.55,
+              "threads": 4
+            },
+            "policy_sha256": "2e9cbf93a7aac8fb7a8b7dfb271e7a2020b9466b471df0cf115c890a39e272e5",
+            "control_stride": 3,
+            "policy_files_sha256": {
+              "driving.py": "2e9cbf93a7aac8fb7a8b7dfb271e7a2020b9466b471df0cf115c890a39e272e5",
+              "vehicle_geometry.py": "090d4ddbf6b1fb70dbd25bb4df27d72a44bde667b3ab5253e8b057c3d1c4502c",
+              "controller.py": "68910aa90dca363514c9b029875e5e969c859c777927182055bf8076133d790f",
+              "detector.py": "0ca2f056c9853a5a946c48ee8134f0782106404c586bb5f02196e9d8112df5a8",
+              "models/vehicle_night_yolo11n.onnx": "90fb0f82a7670a9641ceb9fe8959ca9453e7b9382a224130417a9fc072b2725f"
+            },
+            "development_stop_on_collision": false,
+            "latency_ms": {
+              "median": 15.318799996748567,
+              "p95": 20.491899998160076
+            }
+          },
+          {
+            "seed": 11,
+            "weather": "cloudy",
+            "metrics": {
+              "progress": 100.0,
+              "center": 33.32105429804844,
+              "elapsed": 151.12,
+              "lap_time": 151.12,
+              "lap_finished": true,
+              "completed_laps": 1,
+              "target_laps": 1,
+              "lap_times": [
+                151.12
+              ],
+              "lane_reward": 95.49289793775152,
+              "collision_count": 0,
+              "traffic_violations": 1,
+              "lane_departure": false,
+              "off_road_seconds": 0.0,
+              "stopped_seconds": 0.0,
+              "lane_departure_timeout": false,
+              "termination_reason": "finished"
+            },
+            "detector": "night",
+            "detector_settings": {
+              "confidence": 0.55,
+              "threads": 4
+            },
+            "policy_sha256": "2e9cbf93a7aac8fb7a8b7dfb271e7a2020b9466b471df0cf115c890a39e272e5",
+            "control_stride": 3,
+            "policy_files_sha256": {
+              "driving.py": "2e9cbf93a7aac8fb7a8b7dfb271e7a2020b9466b471df0cf115c890a39e272e5",
+              "vehicle_geometry.py": "090d4ddbf6b1fb70dbd25bb4df27d72a44bde667b3ab5253e8b057c3d1c4502c",
+              "controller.py": "68910aa90dca363514c9b029875e5e969c859c777927182055bf8076133d790f",
+              "detector.py": "0ca2f056c9853a5a946c48ee8134f0782106404c586bb5f02196e9d8112df5a8",
+              "models/vehicle_night_yolo11n.onnx": "90fb0f82a7670a9641ceb9fe8959ca9453e7b9382a224130417a9fc072b2725f"
+            },
+            "development_stop_on_collision": false,
+            "latency_ms": {
+              "median": 14.513100002659485,
+              "p95": 17.752989992732182
+            }
+          },
+          {
+            "seed": 12,
+            "weather": "sunset",
+            "metrics": {
+              "progress": 100.0,
+              "center": 33.24805615384851,
+              "elapsed": 189.1,
+              "lap_time": 189.1,
+              "lap_finished": true,
+              "completed_laps": 1,
+              "target_laps": 1,
+              "lap_times": [
+                189.1
+              ],
+              "lane_reward": 97.85020695219676,
+              "collision_count": 0,
+              "traffic_violations": 0,
+              "lane_departure": false,
+              "off_road_seconds": 0.0,
+              "stopped_seconds": 0.0,
+              "lane_departure_timeout": false,
+              "termination_reason": "finished"
+            },
+            "detector": "night",
+            "detector_settings": {
+              "confidence": 0.55,
+              "threads": 4
+            },
+            "policy_sha256": "2e9cbf93a7aac8fb7a8b7dfb271e7a2020b9466b471df0cf115c890a39e272e5",
+            "control_stride": 3,
+            "policy_files_sha256": {
+              "driving.py": "2e9cbf93a7aac8fb7a8b7dfb271e7a2020b9466b471df0cf115c890a39e272e5",
+              "vehicle_geometry.py": "090d4ddbf6b1fb70dbd25bb4df27d72a44bde667b3ab5253e8b057c3d1c4502c",
+              "controller.py": "68910aa90dca363514c9b029875e5e969c859c777927182055bf8076133d790f",
+              "detector.py": "0ca2f056c9853a5a946c48ee8134f0782106404c586bb5f02196e9d8112df5a8",
+              "models/vehicle_night_yolo11n.onnx": "90fb0f82a7670a9641ceb9fe8959ca9453e7b9382a224130417a9fc072b2725f"
+            },
+            "development_stop_on_collision": false,
+            "latency_ms": {
+              "median": 15.205299991066568,
+              "p95": 19.14378500514431
+            }
+          },
+          {
+            "seed": 14,
+            "weather": "night",
+            "metrics": {
+              "progress": 100.0,
+              "center": 37.17635703563866,
+              "elapsed": 187.96,
+              "lap_time": 187.96,
+              "lap_finished": true,
+              "completed_laps": 1,
+              "target_laps": 1,
+              "lap_times": [
+                187.96
+              ],
+              "lane_reward": 98.94718103431335,
+              "collision_count": 0,
+              "traffic_violations": 0,
+              "lane_departure": false,
+              "off_road_seconds": 0.0,
+              "stopped_seconds": 0.0,
+              "lane_departure_timeout": false,
+              "termination_reason": "finished"
+            },
+            "detector": "night",
+            "detector_settings": {
+              "confidence": 0.55,
+              "threads": 4
+            },
+            "policy_sha256": "2e9cbf93a7aac8fb7a8b7dfb271e7a2020b9466b471df0cf115c890a39e272e5",
+            "control_stride": 3,
+            "policy_files_sha256": {
+              "driving.py": "2e9cbf93a7aac8fb7a8b7dfb271e7a2020b9466b471df0cf115c890a39e272e5",
+              "vehicle_geometry.py": "090d4ddbf6b1fb70dbd25bb4df27d72a44bde667b3ab5253e8b057c3d1c4502c",
+              "controller.py": "68910aa90dca363514c9b029875e5e969c859c777927182055bf8076133d790f",
+              "detector.py": "0ca2f056c9853a5a946c48ee8134f0782106404c586bb5f02196e9d8112df5a8",
+              "models/vehicle_night_yolo11n.onnx": "90fb0f82a7670a9641ceb9fe8959ca9453e7b9382a224130417a9fc072b2725f"
+            },
+            "development_stop_on_collision": false,
+            "latency_ms": {
+              "median": 36.69610002543777,
+              "p95": 45.49222001223825
+            }
+          }
+        ],
+        "official_async_runs": [
+          {
+            "local_debug": true,
+            "seed": 0,
+            "weather": "sunset",
+            "road_width": 9.1,
+            "max_steps": 15000,
+            "metrics": {
+              "progress": 100.0,
+              "center": 32.27937930509264,
+              "elapsed": 160.0,
+              "lap_time": 160.0,
+              "lap_finished": true,
+              "completed_laps": 1,
+              "target_laps": 1,
+              "lap_times": [
+                160.0
+              ],
+              "lane_reward": 99.14147284528602,
+              "collision_count": 1,
+              "traffic_violations": 0,
+              "lane_departure": false,
+              "off_road_seconds": 0.0,
+              "stopped_seconds": 0.0,
+              "lane_departure_timeout": false,
+              "termination_reason": "finished"
+            },
+            "exit_code": 0,
+            "wall_seconds": 163.23,
+            "output_file": "output/20261126-134929-738782/result.json",
+            "policy_files_sha256": {
+              "driving.py": "2e9cbf93a7aac8fb7a8b7dfb271e7a2020b9466b471df0cf115c890a39e272e5",
+              "detector.py": "0ca2f056c9853a5a946c48ee8134f0782106404c586bb5f02196e9d8112df5a8",
+              "controller.py": "68910aa90dca363514c9b029875e5e969c859c777927182055bf8076133d790f",
+              "vehicle_geometry.py": "090d4ddbf6b1fb70dbd25bb4df27d72a44bde667b3ab5253e8b057c3d1c4502c",
+              "models/vehicle_night_yolo11n.onnx": "90fb0f82a7670a9641ceb9fe8959ca9453e7b9382a224130417a9fc072b2725f"
+            },
+            "detector_mode": "night",
+            "method": "Unmodified launch.py, actual asynchronous 50Hz"
+          },
+          {
+            "local_debug": true,
+            "seed": 3,
+            "weather": "night",
+            "road_width": 7.48,
+            "max_steps": 15000,
+            "metrics": {
+              "progress": 100.0,
+              "center": 36.877558848370754,
+              "elapsed": 166.46,
+              "lap_time": 166.46,
+              "lap_finished": true,
+              "completed_laps": 1,
+              "target_laps": 1,
+              "lap_times": [
+                166.46
+              ],
+              "lane_reward": 97.07936080265218,
+              "collision_count": 1,
+              "traffic_violations": 0,
+              "lane_departure": false,
+              "off_road_seconds": 0.0,
+              "stopped_seconds": 0.0,
+              "lane_departure_timeout": false,
+              "termination_reason": "finished"
+            },
+            "exit_code": 0,
+            "wall_seconds": 168.31,
+            "output_file": "output/20261126-135211-593018/result.json",
+            "policy_files_sha256": {
+              "driving.py": "2e9cbf93a7aac8fb7a8b7dfb271e7a2020b9466b471df0cf115c890a39e272e5",
+              "detector.py": "0ca2f056c9853a5a946c48ee8134f0782106404c586bb5f02196e9d8112df5a8",
+              "controller.py": "68910aa90dca363514c9b029875e5e969c859c777927182055bf8076133d790f",
+              "vehicle_geometry.py": "090d4ddbf6b1fb70dbd25bb4df27d72a44bde667b3ab5253e8b057c3d1c4502c",
+              "models/vehicle_night_yolo11n.onnx": "90fb0f82a7670a9641ceb9fe8959ca9453e7b9382a224130417a9fc072b2725f"
+            },
+            "detector_mode": "night",
+            "method": "Unmodified launch.py, actual asynchronous 50Hz"
+          },
+          {
+            "local_debug": true,
+            "seed": 14,
+            "weather": "night",
+            "road_width": 9.15,
+            "max_steps": 15000,
+            "metrics": {
+              "progress": 100.0,
+              "center": 32.39873952361177,
+              "elapsed": 189.56,
+              "lap_time": 189.56,
+              "lap_finished": true,
+              "completed_laps": 1,
+              "target_laps": 1,
+              "lap_times": [
+                189.56
+              ],
+              "lane_reward": 97.72512886832776,
+              "collision_count": 2,
+              "traffic_violations": 0,
+              "lane_departure": false,
+              "off_road_seconds": 0.0,
+              "stopped_seconds": 0.0,
+              "lane_departure_timeout": false,
+              "termination_reason": "finished"
+            },
+            "exit_code": 0,
+            "wall_seconds": 191.58,
+            "output_file": "output/20261126-135459-969344/result.json",
+            "policy_files_sha256": {
+              "driving.py": "2e9cbf93a7aac8fb7a8b7dfb271e7a2020b9466b471df0cf115c890a39e272e5",
+              "detector.py": "0ca2f056c9853a5a946c48ee8134f0782106404c586bb5f02196e9d8112df5a8",
+              "controller.py": "68910aa90dca363514c9b029875e5e969c859c777927182055bf8076133d790f",
+              "vehicle_geometry.py": "090d4ddbf6b1fb70dbd25bb4df27d72a44bde667b3ab5253e8b057c3d1c4502c",
+              "models/vehicle_night_yolo11n.onnx": "90fb0f82a7670a9641ceb9fe8959ca9453e7b9382a224130417a9fc072b2725f"
+            },
+            "detector_mode": "night",
+            "method": "Unmodified launch.py, actual asynchronous 50Hz"
+          }
+        ],
+        "official_summary": {
+          "runs": 3,
+          "completed": 3,
+          "collisions": 4,
+          "violations": 0,
+          "mean_lane_reward": 97.98198750542197
+        },
+        "explicit_enable_runtime_unchanged": true,
+        "failed_runtime_attempts": [
+          {
+            "local_debug": true,
+            "seed": 0,
+            "weather": "sunset",
+            "road_width": 9.1,
+            "max_steps": 15000,
+            "metrics": {
+              "progress": 100.0,
+              "center": 32.18855418258568,
+              "elapsed": 160.54,
+              "lap_time": 160.54,
+              "lap_finished": true,
+              "completed_laps": 1,
+              "target_laps": 1,
+              "lap_times": [
+                160.54
+              ],
+              "lane_reward": 99.10267247439563,
+              "collision_count": 1,
+              "traffic_violations": 0,
+              "lane_departure": false,
+              "off_road_seconds": 0.0,
+              "stopped_seconds": 0.0,
+              "lane_departure_timeout": false,
+              "termination_reason": "finished"
+            },
+            "exit_code": 1,
+            "output_file": "output/20261126-134347-611680/result.json",
+            "reason": "Windows taskkill /T /F blocked in restricted tool execution; local.py timed out during child-process cleanup after lap completion"
+          }
+        ]
+      }
+    },
+    "limitations": [
+      "Detection accuracy does not guarantee collision-free control.",
+      "Night candidate official async collisions:4 across3 maps; historical legacy:3 across the same3 maps. Driving improvement not established.",
+      "Eight fixed development maps are not an independent population-wide driving safety estimate.",
+      "All-weather neural fusion failed to complete seed10; narrow-window veto failed seed3 and was rejected."
+    ]
+  },
+  "controller_revision_date": "2026-12-06",
+  "historical_previous_controller_deployment": {
+    "validation_file": "validation_results.json",
+    "runtime_hashes": {
+      "driving.py": "0700cb91b4bb9023348dc75686d134d8fa86a587282dba40575488e91ecd1ff9",
+      "vehicle_geometry.py": "629217c63c547e62f029ca80e6971155e0e9f6daf74a80daad31f39fb247c2cd",
+      "controller.py": "68910aa90dca363514c9b029875e5e969c859c777927182055bf8076133d790f",
+      "motion_planner.py": "f9e3db498d98dbabe92eb798eb31abf94934dc77febfdad95df26e79544c126b",
+      "lane_planner.py": "cf2fbf5813d4876be90d39f8368bc3baba3d7dd98b4a8e5a77641af61937fc6e",
+      "detector.py": "0ca2f056c9853a5a946c48ee8134f0782106404c586bb5f02196e9d8112df5a8",
+      "models/vehicle_night_yolo11n.onnx": "90fb0f82a7670a9641ceb9fe8959ca9453e7b9382a224130417a9fc072b2725f"
+    },
+    "synchronous": {
+      "runs": 8,
+      "completed": 8,
+      "contacts": 4,
+      "signal_violations": 0,
+      "mean_completed_lap_seconds": 111.405
+    },
+    "official_async": {
+      "method": "Unmodified launch.py; actual asynchronous50Hz; isolated runs after development evaluations completed",
+      "summary": {
+        "runs": 2,
+        "completed": 2,
+        "contacts": 1,
+        "signal_violations": 0,
+        "mean_completed_lap_seconds": 117.99000000000001
+      },
+      "results": [
+        {
+          "local_debug": true,
+          "seed": 14,
+          "weather": "night",
+          "road_width": 9.15,
+          "max_steps": 15000,
+          "metrics": {
+            "progress": 100.0,
+            "center": 34.51011956592183,
+            "elapsed": 108.12,
+            "lap_time": 108.12,
+            "lap_finished": true,
+            "completed_laps": 1,
+            "target_laps": 1,
+            "lap_times": [
+              108.12
+            ],
+            "lane_reward": 100.0,
+            "collision_count": 0,
+            "traffic_violations": 0,
+            "lane_departure": false,
+            "off_road_seconds": 0.0,
+            "stopped_seconds": 0.0,
+            "lane_departure_timeout": false,
+            "termination_reason": "finished"
+          },
+          "exit_code": 0,
+          "wall_seconds": 115.43,
+          "output_file": "output/20261130-160124-320598/result.json",
+          "policy_files_sha256": {
+            "driving.py": "0700cb91b4bb9023348dc75686d134d8fa86a587282dba40575488e91ecd1ff9",
+            "detector.py": "0ca2f056c9853a5a946c48ee8134f0782106404c586bb5f02196e9d8112df5a8",
+            "controller.py": "68910aa90dca363514c9b029875e5e969c859c777927182055bf8076133d790f",
+            "vehicle_geometry.py": "629217c63c547e62f029ca80e6971155e0e9f6daf74a80daad31f39fb247c2cd",
+            "motion_planner.py": "f9e3db498d98dbabe92eb798eb31abf94934dc77febfdad95df26e79544c126b",
+            "lane_planner.py": "cf2fbf5813d4876be90d39f8368bc3baba3d7dd98b4a8e5a77641af61937fc6e",
+            "models/vehicle_night_yolo11n.onnx": "90fb0f82a7670a9641ceb9fe8959ca9453e7b9382a224130417a9fc072b2725f"
+          },
+          "detector_mode": "confirmed",
+          "method": "Unmodified launch.py, actual asynchronous 50Hz",
+          "evaluation_load": "isolated official run"
+        },
+        {
+          "local_debug": true,
+          "seed": 10,
+          "weather": "clear",
+          "road_width": 7.27,
+          "max_steps": 15000,
+          "metrics": {
+            "progress": 100.0,
+            "center": 36.2345769835451,
+            "elapsed": 127.86,
+            "lap_time": 127.86,
+            "lap_finished": true,
+            "completed_laps": 1,
+            "target_laps": 1,
+            "lap_times": [
+              127.86
+            ],
+            "lane_reward": 93.78510737762291,
+            "collision_count": 1,
+            "traffic_violations": 0,
+            "lane_departure": false,
+            "off_road_seconds": 0.0,
+            "stopped_seconds": 0.0,
+            "lane_departure_timeout": false,
+            "termination_reason": "finished"
+          },
+          "exit_code": 0,
+          "wall_seconds": 130.76,
+          "output_file": "output/20261130-160314-912452/result.json",
+          "policy_files_sha256": {
+            "driving.py": "0700cb91b4bb9023348dc75686d134d8fa86a587282dba40575488e91ecd1ff9",
+            "detector.py": "0ca2f056c9853a5a946c48ee8134f0782106404c586bb5f02196e9d8112df5a8",
+            "controller.py": "68910aa90dca363514c9b029875e5e969c859c777927182055bf8076133d790f",
+            "vehicle_geometry.py": "629217c63c547e62f029ca80e6971155e0e9f6daf74a80daad31f39fb247c2cd",
+            "motion_planner.py": "f9e3db498d98dbabe92eb798eb31abf94934dc77febfdad95df26e79544c126b",
+            "lane_planner.py": "cf2fbf5813d4876be90d39f8368bc3baba3d7dd98b4a8e5a77641af61937fc6e",
+            "models/vehicle_night_yolo11n.onnx": "90fb0f82a7670a9641ceb9fe8959ca9453e7b9382a224130417a9fc072b2725f"
+          },
+          "detector_mode": "confirmed",
+          "method": "Unmodified launch.py, actual asynchronous 50Hz",
+          "evaluation_load": "isolated official run"
+        }
+      ]
+    },
+    "reinforcement_learning": false
+  },
+  "experimental_road_model_not_deployed": {
+    "reason": "Driving regressions; excluded from active runtime and final model assets",
+    "training": {
+      "torch": "2.15.0+xpu",
+      "device": "xpu:0",
+      "device_name": "Intel(R) Arc(TM) B390 GPU",
+      "parameters": 696547,
+      "data_sha256": "2afdca3b35e8dbec15580e3b7d19838ecac4274ce049cf92e47efda2cf50a465",
+      "configuration": {
+        "epochs": 100,
+        "batch": 64,
+        "seed": 20261130,
+        "optimizer": "AdamW",
+        "lr": 0.002,
+        "amp": false
+      },
+      "runtime_inputs": "RGB only; no simulator or world state.",
+      "split_rule": "Map-seed-disjoint train/validation/test",
+      "training_script_sha256": "7640508ddc0e1bb75fcaed4bc725cffa3dc954ff3b7dd4cb816737f4828dd4cd",
+      "model_script_sha256": "7f7f5215e9e8eedb512fc27cc490664633b406efa13ab79358b37143daa9b2e8",
+      "selected_epoch": 98,
+      "validation": {
+        "near_mae_m": 0.3817855715751648,
+        "near_p90_m": 0.8574109554290774,
+        "near_p95_m": 1.2808485507965075,
+        "width_mae_m": 0.2173573076725006,
+        "visibility_accuracy": 0.9459502551020408,
+        "accepted_near_fraction": 0.9716198979591837
+      },
+      "test": {
+        "near_mae_m": 0.3389292061328888,
+        "near_p90_m": 0.7135982513427734,
+        "near_p95_m": 1.2392780184745789,
+        "width_mae_m": 0.20943722128868103,
+        "visibility_accuracy": 0.9521329365079365,
+        "accepted_near_fraction": 0.9699900793650794
+      },
+      "uncertainty_95_multiplier": 4.68285789489746,
+      "wall_seconds": 86.9
+    }
+  },
+  "baseline_controller_history": {
+    "driving": {
+      "validation_file": "validation_results.json",
+      "weights_retrained": false,
+      "runtime_hashes": {
+        "driving.py": "cdc6d11713e7de4d726ed1147c856b3d8a7bb0ca73b39275e3fe670e69255f65",
+        "lane_planner.py": "bc8950f449576893f0dcea6a5dfdc91905a1a29077b303bf1cee344562cd8b4e",
+        "road_pose.py": "cab1b495b0baba38292da7774c9fd4acde161be59bd09c6886765e057cf4050d",
+        "road_markings.py": "a546ca563f160aa896ae42ffd9e306b75ab05583c825eae316230129e6b69be3",
+        "motion_planner.py": "267fd97f3c3dabcc5df37457da5dd281dd93f9ee5ac94c110e08627d03e168ce",
+        "controller.py": "20ebded1f93e29de0639ac9d3787734650b2c9d092a62139114bb99a5a98036d",
+        "vehicle_geometry.py": "629217c63c547e62f029ca80e6971155e0e9f6daf74a80daad31f39fb247c2cd",
+        "detector.py": "0ca2f056c9853a5a946c48ee8134f0782106404c586bb5f02196e9d8112df5a8",
+        "models/vehicle_night_yolo11n.onnx": "90fb0f82a7670a9641ceb9fe8959ca9453e7b9382a224130417a9fc072b2725f",
+        "road_surface.py": "469aa0888b4d8252658c21e4bc7e0cc7a4e0d09e691bee68e80f36f7173f02b9"
+      },
+      "synchronous": {
+        "runs": 9,
+        "completed": 9,
+        "contacts": 1,
+        "signal_violations": 0,
+        "mean_completed_lap_seconds": 130.39333333333332,
+        "minimum_lane_reward": 100.0,
+        "all_maps_lane_reward_100": true
+      },
+      "official_async": {
+        "runs": 2,
+        "completed": 2,
+        "contacts": 0,
+        "signal_violations": 0
+      }
+    },
+    "driving_revision": {
+      "date": "2026-12-03",
+      "weights_retrained": false,
+      "runtime_hashes": {
+        "driving.py": "cdc6d11713e7de4d726ed1147c856b3d8a7bb0ca73b39275e3fe670e69255f65",
+        "lane_planner.py": "bc8950f449576893f0dcea6a5dfdc91905a1a29077b303bf1cee344562cd8b4e",
+        "road_pose.py": "cab1b495b0baba38292da7774c9fd4acde161be59bd09c6886765e057cf4050d",
+        "road_markings.py": "a546ca563f160aa896ae42ffd9e306b75ab05583c825eae316230129e6b69be3",
+        "motion_planner.py": "267fd97f3c3dabcc5df37457da5dd281dd93f9ee5ac94c110e08627d03e168ce",
+        "controller.py": "20ebded1f93e29de0639ac9d3787734650b2c9d092a62139114bb99a5a98036d",
+        "vehicle_geometry.py": "629217c63c547e62f029ca80e6971155e0e9f6daf74a80daad31f39fb247c2cd",
+        "detector.py": "0ca2f056c9853a5a946c48ee8134f0782106404c586bb5f02196e9d8112df5a8",
+        "models/vehicle_night_yolo11n.onnx": "90fb0f82a7670a9641ceb9fe8959ca9453e7b9382a224130417a9fc072b2725f",
+        "road_surface.py": "469aa0888b4d8252658c21e4bc7e0cc7a4e0d09e691bee68e80f36f7173f02b9"
+      },
+      "validation_file": "validation_results.json",
+      "official_async": {
+        "runs": 2,
+        "completed": 2,
+        "contacts": 0,
+        "signal_violations": 0
+      },
+      "tests": 250
+    },
+    "previous_driving_validation": {
+      "validation_file": "validation_results.json",
+      "weights_retrained": false,
+      "runtime_hashes": {
+        "driving.py": "95bb379ba9bd1f217928957e17df7bad5ec32a93298f7bf32cf1e1a3d7211da9",
+        "lane_planner.py": "edc0251718a335031ff6568d2a7459187a9141289a00e694f1e6374d377ccbe7",
+        "road_pose.py": "bce404508fb8f7f958a3844346b71fe9d357fdd1f3091a21deca8a796f6b2a2f",
+        "road_markings.py": "a546ca563f160aa896ae42ffd9e306b75ab05583c825eae316230129e6b69be3",
+        "motion_planner.py": "85a978065372f8a2dc293ff3461efec5a6de2a81f72c3eb84321d175cc69e730",
+        "controller.py": "68910aa90dca363514c9b029875e5e969c859c777927182055bf8076133d790f",
+        "vehicle_geometry.py": "629217c63c547e62f029ca80e6971155e0e9f6daf74a80daad31f39fb247c2cd",
+        "detector.py": "0ca2f056c9853a5a946c48ee8134f0782106404c586bb5f02196e9d8112df5a8",
+        "models/vehicle_night_yolo11n.onnx": "90fb0f82a7670a9641ceb9fe8959ca9453e7b9382a224130417a9fc072b2725f"
+      },
+      "synchronous": {
+        "runs": 8,
+        "completed": 8,
+        "contacts": 1,
+        "signal_violations": 0,
+        "mean_completed_lap_seconds": 117.25
+      },
+      "official_async": {
+        "runs": 2,
+        "completed": 2,
+        "contacts": 0,
+        "signal_violations": 0
+      }
+    }
+  },
+  "driving_revision": {
+    "variant": "Camera-based trajectory and passing controller",
+    "weights_retrained": false,
+    "runtime_hashes": {
+      "driving.py": "d51dc9dff4c658e3781234911e5dc19de8f43f49ca904026cdbb90dbeeb2f601",
+      "lane_planner.py": "df7bb3dd342a15819d459196d287df76fe09c1601de3ecbe8a0c57a4ef98175e",
+      "corridor_planner.py": "aaf08d9653551af7a00cc219c4508ebf8766276047457799d21f673faaec270d",
+      "motion_planner.py": "73945a25eb55406c0673181b24efca9db9c3f9db3847cd2c131069cbe0efee3d",
+      "road_pose.py": "cab1b495b0baba38292da7774c9fd4acde161be59bd09c6886765e057cf4050d",
+      "road_markings.py": "3e34cfa11d42b366b532136a0bd84e8dd4f107e760531f565762cf222cef641c",
+      "road_surface.py": "4f4db71530b7141836fcda8c54b7b15161794c578d81463eb90a73cc3d4a3c71",
+      "vehicle_geometry.py": "629217c63c547e62f029ca80e6971155e0e9f6daf74a80daad31f39fb247c2cd",
+      "controller.py": "20ebded1f93e29de0639ac9d3787734650b2c9d092a62139114bb99a5a98036d",
+      "detector.py": "0ca2f056c9853a5a946c48ee8134f0782106404c586bb5f02196e9d8112df5a8",
+      "models/vehicle_night_yolo11n.onnx": "90fb0f82a7670a9641ceb9fe8959ca9453e7b9382a224130417a9fc072b2725f"
+    },
+    "validation_file": "validation_results.json"
+  },
+  "historical_before_continuous_corridor": {
+    "variant": "assignment3_fast",
+    "weights_retrained": false,
+    "runtime_hashes": {
+      "driving.py": "41b888dbd31b7757badaef6166b3c88ef050c4ef89d82dba10cf4bc34255973e",
+      "lane_planner.py": "23411af792ea138d53962adc82719fb269592d01272a836631e5146e518a1c21",
+      "motion_planner.py": "267fd97f3c3dabcc5df37457da5dd281dd93f9ee5ac94c110e08627d03e168ce",
+      "road_pose.py": "cab1b495b0baba38292da7774c9fd4acde161be59bd09c6886765e057cf4050d",
+      "road_markings.py": "a546ca563f160aa896ae42ffd9e306b75ab05583c825eae316230129e6b69be3",
+      "road_surface.py": "469aa0888b4d8252658c21e4bc7e0cc7a4e0d09e691bee68e80f36f7173f02b9",
+      "vehicle_geometry.py": "629217c63c547e62f029ca80e6971155e0e9f6daf74a80daad31f39fb247c2cd",
+      "controller.py": "20ebded1f93e29de0639ac9d3787734650b2c9d092a62139114bb99a5a98036d",
+      "detector.py": "0ca2f056c9853a5a946c48ee8134f0782106404c586bb5f02196e9d8112df5a8",
+      "models/vehicle_night_yolo11n.onnx": "90fb0f82a7670a9641ceb9fe8959ca9453e7b9382a224130417a9fc072b2725f"
+    },
+    "validation_file": "validation_results.json"
+  }
+}

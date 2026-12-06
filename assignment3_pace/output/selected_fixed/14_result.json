@@ -1,0 +1,900 @@
+{
+  "seed": 14,
+  "weather": "night",
+  "metrics": {
+    "progress": 100.0,
+    "center": 32.494634818905006,
+    "elapsed": 105.92,
+    "lap_time": 105.92,
+    "lap_finished": true,
+    "completed_laps": 1,
+    "target_laps": 1,
+    "lap_times": [
+      105.92
+    ],
+    "lane_reward": 100.0,
+    "collision_count": 0,
+    "traffic_violations": 0,
+    "lane_departure": false,
+    "off_road_seconds": 0.0,
+    "stopped_seconds": 0.0,
+    "lane_departure_timeout": false,
+    "termination_reason": "finished"
+  },
+  "detector": "confirmed",
+  "detector_settings": {
+    "confidence": 0.25,
+    "threads": 4
+  },
+  "policy_sha256": "d51dc9dff4c658e3781234911e5dc19de8f43f49ca904026cdbb90dbeeb2f601",
+  "control_stride": 2,
+  "policy_files_sha256": {
+    "driving.py": "d51dc9dff4c658e3781234911e5dc19de8f43f49ca904026cdbb90dbeeb2f601",
+    "vehicle_geometry.py": "629217c63c547e62f029ca80e6971155e0e9f6daf74a80daad31f39fb247c2cd",
+    "controller.py": "20ebded1f93e29de0639ac9d3787734650b2c9d092a62139114bb99a5a98036d",
+    "motion_planner.py": "73945a25eb55406c0673181b24efca9db9c3f9db3847cd2c131069cbe0efee3d",
+    "road_pose.py": "cab1b495b0baba38292da7774c9fd4acde161be59bd09c6886765e057cf4050d",
+    "road_markings.py": "3e34cfa11d42b366b532136a0bd84e8dd4f107e760531f565762cf222cef641c",
+    "road_surface.py": "4f4db71530b7141836fcda8c54b7b15161794c578d81463eb90a73cc3d4a3c71",
+    "lane_planner.py": "df7bb3dd342a15819d459196d287df76fe09c1601de3ecbe8a0c57a4ef98175e",
+    "corridor_planner.py": "aaf08d9653551af7a00cc219c4508ebf8766276047457799d21f673faaec270d",
+    "detector.py": "0ca2f056c9853a5a946c48ee8134f0782106404c586bb5f02196e9d8112df5a8",
+    "models/vehicle_night_yolo11n.onnx": "90fb0f82a7670a9641ceb9fe8959ca9453e7b9382a224130417a9fc072b2725f"
+  },
+  "development_stop_on_collision": false,
+  "lane_selection": {
+    "decisions": [
+      {
+        "step": 140,
+        "time_s": 2.8000000000000003,
+        "from_lane": -1,
+        "to_lane": 1,
+        "reason": "inner_corner_outer_occupied",
+        "time_gain_s": 85.13848126552875,
+        "lane_forecasts": {
+          "-1": {
+            "eta_s": 91.21539465632117,
+            "free_eta_s": 5.87466453678444,
+            "route_metres": 94.08209408729077,
+            "change_cost_s": 0.0,
+            "front_gap_metres": 17.9627482522817,
+            "front_speed_kmh": 3.036631513356665,
+            "front_track": 2,
+            "limiting_track": 2,
+            "cleared_side_tracks": []
+          },
+          "1": {
+            "eta_s": 6.0769133907924076,
+            "free_eta_s": 5.976913390792408,
+            "route_metres": 86.72069291507853,
+            "change_cost_s": 0.1,
+            "front_gap_metres": null,
+            "front_speed_kmh": null,
+            "front_track": null,
+            "limiting_track": null,
+            "cleared_side_tracks": []
+          }
+        },
+        "nearer_slower_target_front": false,
+        "speed_kmh": 41.35744059770629,
+        "source_lane": -1,
+        "close_front_escape": false,
+        "front_lane_ambiguous": false,
+        "outer_corner_lane": -1,
+        "outer_corner_clear": false,
+        "offline_ego_lane": -1,
+        "offline_ego_offset": -2.3744988078631954,
+        "offline_fronts": {
+          "-1": 17.13575231902357,
+          "1": 47.71242054111102
+        },
+        "offline_wrong_recovery": false,
+        "offline_clear_front_change": false,
+        "offline_local_front_misclassification": false,
+        "offline_merge_abandonment": false
+      },
+      {
+        "step": 434,
+        "time_s": 8.68,
+        "from_lane": 1,
+        "to_lane": -1,
+        "reason": "outer_corner_clear",
+        "time_gain_s": 65.66048622810038,
+        "lane_forecasts": {
+          "-1": {
+            "eta_s": 5.504974613006944,
+            "free_eta_s": 5.404974613006944,
+            "route_metres": 91.4603987726238,
+            "change_cost_s": 0.1,
+            "front_gap_metres": null,
+            "front_speed_kmh": null,
+            "front_track": null,
+            "limiting_track": null,
+            "cleared_side_tracks": []
+          },
+          "1": {
+            "eta_s": 71.16546084110732,
+            "free_eta_s": 5.307237630619814,
+            "route_metres": 89.08034149254006,
+            "change_cost_s": 0.0,
+            "front_gap_metres": 13.849821702738653,
+            "front_speed_kmh": 3.8603988194404044,
+            "front_track": 6,
+            "limiting_track": 6,
+            "cleared_side_tracks": []
+          }
+        },
+        "nearer_slower_target_front": false,
+        "speed_kmh": 33.67640844870586,
+        "source_lane": 1,
+        "close_front_escape": false,
+        "front_lane_ambiguous": false,
+        "outer_corner_lane": -1,
+        "outer_corner_clear": true,
+        "offline_ego_lane": 1,
+        "offline_ego_offset": 2.7227107271315125,
+        "offline_fronts": {
+          "-1": 47.37048236975932,
+          "1": 13.356552963115272
+        },
+        "offline_wrong_recovery": false,
+        "offline_clear_front_change": false,
+        "offline_local_front_misclassification": false,
+        "offline_merge_abandonment": false
+      },
+      {
+        "step": 648,
+        "time_s": 12.96,
+        "from_lane": -1,
+        "to_lane": 1,
+        "reason": "outer_corner_clear",
+        "time_gain_s": 25.35776705941034,
+        "lane_forecasts": {
+          "-1": {
+            "eta_s": 39.272149860149135,
+            "free_eta_s": 5.539784687315863,
+            "route_metres": 94.872824866609,
+            "change_cost_s": 0.0,
+            "front_gap_metres": 15.412959483190727,
+            "front_speed_kmh": 7.370744193935493,
+            "front_track": 7,
+            "limiting_track": 7,
+            "cleared_side_tracks": []
+          },
+          "1": {
+            "eta_s": 13.914382800738796,
+            "free_eta_s": 5.404660174354825,
+            "route_metres": 88.12895431020556,
+            "change_cost_s": 0.1,
+            "front_gap_metres": 57.268491665780466,
+            "front_speed_kmh": 8.12903238344595,
+            "front_track": 12,
+            "limiting_track": 12,
+            "cleared_side_tracks": []
+          }
+        },
+        "nearer_slower_target_front": false,
+        "speed_kmh": 42.110827625879566,
+        "source_lane": -1,
+        "close_front_escape": false,
+        "front_lane_ambiguous": false,
+        "outer_corner_lane": 1,
+        "outer_corner_clear": true,
+        "offline_ego_lane": -1,
+        "offline_ego_offset": -2.6888573155199427,
+        "offline_fronts": {
+          "-1": 14.542195639112505,
+          "1": 44.35110395765035
+        },
+        "offline_wrong_recovery": false,
+        "offline_clear_front_change": false,
+        "offline_local_front_misclassification": false,
+        "offline_merge_abandonment": false
+      },
+      {
+        "step": 774,
+        "time_s": 15.48,
+        "from_lane": 1,
+        "to_lane": -1,
+        "reason": "inner_corner_outer_occupied",
+        "time_gain_s": 25.46292140981512,
+        "lane_forecasts": {
+          "-1": {
+            "eta_s": 5.664084439815809,
+            "free_eta_s": 5.564084439815809,
+            "route_metres": 84.2073857199667,
+            "change_cost_s": 0.1,
+            "front_gap_metres": null,
+            "front_speed_kmh": null,
+            "front_track": null,
+            "limiting_track": null,
+            "cleared_side_tracks": []
+          },
+          "1": {
+            "eta_s": 31.12700584963093,
+            "free_eta_s": 5.906962323281498,
+            "route_metres": 96.37611043561552,
+            "change_cost_s": 0.0,
+            "front_gap_metres": 19.72447604192731,
+            "front_speed_kmh": 8.937420302131088,
+            "front_track": 12,
+            "limiting_track": 12,
+            "cleared_side_tracks": []
+          }
+        },
+        "nearer_slower_target_front": false,
+        "speed_kmh": 42.85636717096366,
+        "source_lane": 1,
+        "close_front_escape": false,
+        "front_lane_ambiguous": false,
+        "outer_corner_lane": 1,
+        "outer_corner_clear": false,
+        "offline_ego_lane": 1,
+        "offline_ego_offset": 2.348084606202368,
+        "offline_fronts": {
+          "-1": 53.40199664783857,
+          "1": 18.460659275543303
+        },
+        "offline_wrong_recovery": false,
+        "offline_clear_front_change": false,
+        "offline_local_front_misclassification": false,
+        "offline_merge_abandonment": false
+      },
+      {
+        "step": 1560,
+        "time_s": 31.2,
+        "from_lane": -1,
+        "to_lane": 1,
+        "reason": "faster_front_lane",
+        "time_gain_s": 22.62546103232625,
+        "lane_forecasts": {
+          "-1": {
+            "eta_s": 27.434946752673945,
+            "free_eta_s": 4.861589577484219,
+            "route_metres": 69.27328362603532,
+            "change_cost_s": 0.0,
+            "front_gap_metres": 29.84773989472354,
+            "front_speed_kmh": 5.2134356545633285,
+            "front_track": 22,
+            "limiting_track": 22,
+            "cleared_side_tracks": []
+          },
+          "1": {
+            "eta_s": 4.809485720347696,
+            "free_eta_s": 4.709485720347696,
+            "route_metres": 66.10307699776301,
+            "change_cost_s": 0.1,
+            "front_gap_metres": null,
+            "front_speed_kmh": null,
+            "front_track": null,
+            "limiting_track": null,
+            "cleared_side_tracks": []
+          }
+        },
+        "nearer_slower_target_front": false,
+        "speed_kmh": 26.794354140610896,
+        "source_lane": -1,
+        "close_front_escape": false,
+        "front_lane_ambiguous": false,
+        "outer_corner_lane": -1,
+        "outer_corner_clear": true,
+        "offline_ego_lane": -1,
+        "offline_ego_offset": -2.314978154684276,
+        "offline_fronts": {
+          "-1": 27.04301036466869,
+          "1": null
+        },
+        "offline_wrong_recovery": false,
+        "offline_clear_front_change": false,
+        "offline_local_front_misclassification": false,
+        "offline_merge_abandonment": false
+      },
+      {
+        "step": 2208,
+        "time_s": 44.160000000000004,
+        "from_lane": 1,
+        "to_lane": -1,
+        "reason": "faster_front_lane",
+        "time_gain_s": 104.73717895868074,
+        "lane_forecasts": {
+          "-1": {
+            "eta_s": 25.631346159561872,
+            "free_eta_s": 5.456442384769443,
+            "route_metres": 85.45011240381932,
+            "change_cost_s": 0.1,
+            "front_gap_metres": 71.80975622360594,
+            "front_speed_kmh": 4.877737290106333,
+            "front_track": 30,
+            "limiting_track": 31,
+            "cleared_side_tracks": []
+          },
+          "1": {
+            "eta_s": 130.36852511824262,
+            "free_eta_s": 5.629910546888498,
+            "route_metres": 94.96352693494696,
+            "change_cost_s": 0.0,
+            "front_gap_metres": 30.288842191903164,
+            "front_speed_kmh": 0.04143295788039865,
+            "front_track": 28,
+            "limiting_track": 28,
+            "cleared_side_tracks": []
+          }
+        },
+        "nearer_slower_target_front": false,
+        "speed_kmh": 51.290069926874665,
+        "source_lane": 1,
+        "close_front_escape": false,
+        "front_lane_ambiguous": false,
+        "outer_corner_lane": null,
+        "outer_corner_clear": false,
+        "offline_ego_lane": 1,
+        "offline_ego_offset": 2.2264114891409066,
+        "offline_fronts": {
+          "-1": 58.44844981286616,
+          "1": 25.464588654434177
+        },
+        "offline_wrong_recovery": false,
+        "offline_clear_front_change": false,
+        "offline_local_front_misclassification": false,
+        "offline_merge_abandonment": false
+      },
+      {
+        "step": 2302,
+        "time_s": 46.04,
+        "from_lane": -1,
+        "to_lane": 1,
+        "reason": "shared_front_blocker",
+        "time_gain_s": 23.224096855252856,
+        "lane_forecasts": {
+          "-1": {
+            "eta_s": 6.326317822368303,
+            "free_eta_s": 6.226317822368303,
+            "route_metres": 93.96159538066458,
+            "change_cost_s": 0.1,
+            "front_gap_metres": null,
+            "front_speed_kmh": null,
+            "front_track": null,
+            "limiting_track": null,
+            "cleared_side_tracks": []
+          },
+          "1": {
+            "eta_s": 29.55041467762116,
+            "free_eta_s": 6.503664626356039,
+            "route_metres": 92.97102422601034,
+            "change_cost_s": 0.0,
+            "front_gap_metres": 49.17746866594846,
+            "front_speed_kmh": 5.553143656551465,
+            "front_track": 32,
+            "limiting_track": 32,
+            "cleared_side_tracks": []
+          }
+        },
+        "nearer_slower_target_front": false,
+        "speed_kmh": 25.969638252900747,
+        "source_lane": 1,
+        "close_front_escape": false,
+        "front_lane_ambiguous": false,
+        "outer_corner_lane": -1,
+        "outer_corner_clear": true,
+        "offline_ego_lane": -1,
+        "offline_ego_offset": -0.22796101970540414,
+        "offline_fronts": {
+          "-1": 42.00651735985235,
+          "1": 9.017352993168457
+        },
+        "offline_wrong_recovery": false,
+        "offline_clear_front_change": false,
+        "offline_local_front_misclassification": false,
+        "offline_merge_abandonment": false
+      },
+      {
+        "step": 2382,
+        "time_s": 47.64,
+        "from_lane": 1,
+        "to_lane": -1,
+        "reason": "shared_front_blocker",
+        "time_gain_s": 21.72501799142784,
+        "lane_forecasts": {
+          "-1": {
+            "eta_s": 25.1191706405158,
+            "free_eta_s": 3.41493881652518,
+            "route_metres": 58.73546512255766,
+            "change_cost_s": 0.0,
+            "front_gap_metres": 22.791791618389826,
+            "front_speed_kmh": 5.102811893231054,
+            "front_track": 32,
+            "limiting_track": 32,
+            "cleared_side_tracks": []
+          },
+          "1": {
+            "eta_s": 3.394152649087962,
+            "free_eta_s": 3.294152649087962,
+            "route_metres": 56.1009521765232,
+            "change_cost_s": 0.1,
+            "front_gap_metres": null,
+            "front_speed_kmh": null,
+            "front_track": null,
+            "limiting_track": null,
+            "cleared_side_tracks": []
+          }
+        },
+        "nearer_slower_target_front": false,
+        "speed_kmh": 44.707145502735656,
+        "source_lane": 1,
+        "close_front_escape": false,
+        "front_lane_ambiguous": false,
+        "outer_corner_lane": -1,
+        "outer_corner_clear": false,
+        "offline_ego_lane": -1,
+        "offline_ego_offset": -0.9963315594259397,
+        "offline_fronts": {
+          "-1": 20.610139657683245,
+          "1": 52.52334009319069
+        },
+        "offline_wrong_recovery": false,
+        "offline_clear_front_change": false,
+        "offline_local_front_misclassification": false,
+        "offline_merge_abandonment": false
+      },
+      {
+        "step": 2384,
+        "time_s": 47.68,
+        "from_lane": -1,
+        "to_lane": 1,
+        "reason": "faster_front_lane",
+        "time_gain_s": 60.687461451336716,
+        "lane_forecasts": {
+          "-1": {
+            "eta_s": 74.20016584000759,
+            "free_eta_s": 4.793885666949644,
+            "route_metres": 92.00616774216589,
+            "change_cost_s": 0.0,
+            "front_gap_metres": 22.124481556654082,
+            "front_speed_kmh": 3.3784266623027066,
+            "front_track": 32,
+            "limiting_track": 32,
+            "cleared_side_tracks": []
+          },
+          "1": {
+            "eta_s": 13.51270438867087,
+            "free_eta_s": 4.803324430817484,
+            "route_metres": 92.25079268998475,
+            "change_cost_s": 0.1,
+            "front_gap_metres": 60.35989639093131,
+            "front_speed_kmh": 8.28262025758882,
+            "front_track": 33,
+            "limiting_track": 33,
+            "cleared_side_tracks": []
+          }
+        },
+        "nearer_slower_target_front": false,
+        "speed_kmh": 44.93145358604611,
+        "source_lane": -1,
+        "close_front_escape": false,
+        "front_lane_ambiguous": false,
+        "outer_corner_lane": -1,
+        "outer_corner_clear": false,
+        "offline_ego_lane": -1,
+        "offline_ego_offset": -0.9879087024276301,
+        "offline_fronts": {
+          "-1": 20.1787955010987,
+          "1": 52.090326164542184
+        },
+        "offline_wrong_recovery": false,
+        "offline_clear_front_change": false,
+        "offline_local_front_misclassification": false,
+        "offline_merge_abandonment": false
+      },
+      {
+        "step": 2510,
+        "time_s": 50.2,
+        "from_lane": 1,
+        "to_lane": -1,
+        "reason": "outer_corner_clear",
+        "time_gain_s": 132.66833877860404,
+        "lane_forecasts": {
+          "-1": {
+            "eta_s": 5.08241778640123,
+            "free_eta_s": 4.98241778640123,
+            "route_metres": 93.65928109397184,
+            "change_cost_s": 0.1,
+            "front_gap_metres": null,
+            "front_speed_kmh": null,
+            "front_track": null,
+            "limiting_track": null,
+            "cleared_side_tracks": []
+          },
+          "1": {
+            "eta_s": 137.75075656500528,
+            "free_eta_s": 4.861710939882853,
+            "route_metres": 90.56866032853021,
+            "change_cost_s": 0.0,
+            "front_gap_metres": 22.041445056155325,
+            "front_speed_kmh": 1.7432334797815379,
+            "front_track": 33,
+            "limiting_track": 33,
+            "cleared_side_tracks": []
+          }
+        },
+        "nearer_slower_target_front": false,
+        "speed_kmh": 42.56126373944653,
+        "source_lane": 1,
+        "close_front_escape": false,
+        "front_lane_ambiguous": true,
+        "outer_corner_lane": -1,
+        "outer_corner_clear": true,
+        "offline_ego_lane": 1,
+        "offline_ego_offset": 2.074046625401838,
+        "offline_fronts": {
+          "-1": 52.267432129868176,
+          "1": 20.057944090308787
+        },
+        "offline_wrong_recovery": false,
+        "offline_clear_front_change": false,
+        "offline_local_front_misclassification": false,
+        "offline_merge_abandonment": false
+      },
+      {
+        "step": 2676,
+        "time_s": 53.52,
+        "from_lane": -1,
+        "to_lane": 1,
+        "reason": "inner_corner_outer_occupied",
+        "time_gain_s": 13.224420710007685,
+        "lane_forecasts": {
+          "-1": {
+            "eta_s": 16.87326244152701,
+            "free_eta_s": 3.5799941435428972,
+            "route_metres": 68.25192194374813,
+            "change_cost_s": 0.0,
+            "front_gap_metres": 21.8212191799097,
+            "front_speed_kmh": 10.066129293417688,
+            "front_track": 36,
+            "limiting_track": 36,
+            "cleared_side_tracks": []
+          },
+          "1": {
+            "eta_s": 3.648841731519326,
+            "free_eta_s": 3.548841731519326,
+            "route_metres": 67.50323003566962,
+            "change_cost_s": 0.1,
+            "front_gap_metres": null,
+            "front_speed_kmh": null,
+            "front_track": null,
+            "limiting_track": null,
+            "cleared_side_tracks": []
+          }
+        },
+        "nearer_slower_target_front": false,
+        "speed_kmh": 50.59015938962915,
+        "source_lane": -1,
+        "close_front_escape": false,
+        "front_lane_ambiguous": false,
+        "outer_corner_lane": -1,
+        "outer_corner_clear": false,
+        "offline_ego_lane": -1,
+        "offline_ego_offset": -2.550780270418291,
+        "offline_fronts": {
+          "-1": 19.621941604006185,
+          "1": 50.87933854639487
+        },
+        "offline_wrong_recovery": false,
+        "offline_clear_front_change": false,
+        "offline_local_front_misclassification": false,
+        "offline_merge_abandonment": false
+      },
+      {
+        "step": 3474,
+        "time_s": 69.48,
+        "from_lane": 1,
+        "to_lane": -1,
+        "reason": "inner_corner_outer_occupied",
+        "time_gain_s": 45.8526868966795,
+        "lane_forecasts": {
+          "-1": {
+            "eta_s": 7.720881808135433,
+            "free_eta_s": 7.620881808135433,
+            "route_metres": 88.77170078705278,
+            "change_cost_s": 0.1,
+            "front_gap_metres": null,
+            "front_speed_kmh": null,
+            "front_track": null,
+            "limiting_track": null,
+            "cleared_side_tracks": []
+          },
+          "1": {
+            "eta_s": 53.57356870481493,
+            "free_eta_s": 7.745461945420786,
+            "route_metres": 91.57377320949892,
+            "change_cost_s": 0.0,
+            "front_gap_metres": 1.263573721003902,
+            "front_speed_kmh": 6.107643283391997,
+            "front_track": 48,
+            "limiting_track": 48,
+            "cleared_side_tracks": []
+          }
+        },
+        "nearer_slower_target_front": false,
+        "speed_kmh": 3.525289101783439,
+        "source_lane": 1,
+        "close_front_escape": true,
+        "front_lane_ambiguous": false,
+        "outer_corner_lane": 1,
+        "outer_corner_clear": false,
+        "offline_ego_lane": 1,
+        "offline_ego_offset": 2.3340343911991748,
+        "offline_fronts": {
+          "-1": 34.09943851313074,
+          "1": 1.3195211525613195
+        },
+        "offline_wrong_recovery": false,
+        "offline_clear_front_change": false,
+        "offline_local_front_misclassification": false,
+        "offline_merge_abandonment": false
+      },
+      {
+        "step": 3738,
+        "time_s": 74.76,
+        "from_lane": -1,
+        "to_lane": 1,
+        "reason": "faster_front_lane",
+        "time_gain_s": 2.295206682419104,
+        "lane_forecasts": {
+          "-1": {
+            "eta_s": 4.683801534858966,
+            "free_eta_s": 2.2242301746355047,
+            "route_metres": 32.89793163085888,
+            "change_cost_s": 0.0,
+            "front_gap_metres": 17.600982756487156,
+            "front_speed_kmh": 11.806481356306536,
+            "front_track": 61,
+            "limiting_track": 61,
+            "cleared_side_tracks": []
+          },
+          "1": {
+            "eta_s": 2.3885948524398617,
+            "free_eta_s": 2.2885948524398616,
+            "route_metres": 30.909810712926195,
+            "change_cost_s": 0.1,
+            "front_gap_metres": null,
+            "front_speed_kmh": null,
+            "front_track": null,
+            "limiting_track": null,
+            "cleared_side_tracks": []
+          }
+        },
+        "nearer_slower_target_front": false,
+        "speed_kmh": 43.979563986495286,
+        "source_lane": -1,
+        "close_front_escape": false,
+        "front_lane_ambiguous": false,
+        "outer_corner_lane": null,
+        "outer_corner_clear": false,
+        "offline_ego_lane": -1,
+        "offline_ego_offset": -2.9194255111693668,
+        "offline_fronts": {
+          "-1": 15.399199043491317,
+          "1": 44.57177288016314
+        },
+        "offline_wrong_recovery": false,
+        "offline_clear_front_change": false,
+        "offline_local_front_misclassification": false,
+        "offline_merge_abandonment": false
+      },
+      {
+        "step": 3996,
+        "time_s": 79.92,
+        "from_lane": 1,
+        "to_lane": -1,
+        "reason": "outer_corner_clear",
+        "time_gain_s": 14.092235703357908,
+        "lane_forecasts": {
+          "-1": {
+            "eta_s": 6.097448200697584,
+            "free_eta_s": 5.997448200697584,
+            "route_metres": 84.28276562507374,
+            "change_cost_s": 0.1,
+            "front_gap_metres": null,
+            "front_speed_kmh": null,
+            "front_track": null,
+            "limiting_track": null,
+            "cleared_side_tracks": []
+          },
+          "1": {
+            "eta_s": 20.189683904055492,
+            "free_eta_s": 5.900277601636537,
+            "route_metres": 76.04062639359172,
+            "change_cost_s": 0.0,
+            "front_gap_metres": 15.854964758374406,
+            "front_speed_kmh": 10.331428978582913,
+            "front_track": 66,
+            "limiting_track": 66,
+            "cleared_side_tracks": []
+          }
+        },
+        "nearer_slower_target_front": false,
+        "speed_kmh": 26.673757276384976,
+        "source_lane": 1,
+        "close_front_escape": false,
+        "front_lane_ambiguous": false,
+        "outer_corner_lane": -1,
+        "outer_corner_clear": true,
+        "offline_ego_lane": 1,
+        "offline_ego_offset": 1.6546069619258896,
+        "offline_fronts": {
+          "-1": 54.21373159283405,
+          "1": 19.609272940203226
+        },
+        "offline_wrong_recovery": false,
+        "offline_clear_front_change": false,
+        "offline_local_front_misclassification": false,
+        "offline_merge_abandonment": false
+      },
+      {
+        "step": 4148,
+        "time_s": 82.96000000000001,
+        "from_lane": -1,
+        "to_lane": 1,
+        "reason": "outer_corner_clear",
+        "time_gain_s": -0.5741906842086621,
+        "lane_forecasts": {
+          "-1": {
+            "eta_s": 1.9115022260116177,
+            "free_eta_s": 1.9115022260116177,
+            "route_metres": 17.834057338900926,
+            "change_cost_s": 0.0,
+            "front_gap_metres": null,
+            "front_speed_kmh": null,
+            "front_track": null,
+            "limiting_track": null,
+            "cleared_side_tracks": []
+          },
+          "1": {
+            "eta_s": 2.48569291022028,
+            "free_eta_s": 2.3856929102202797,
+            "route_metres": 23.84197500807812,
+            "change_cost_s": 0.1,
+            "front_gap_metres": null,
+            "front_speed_kmh": null,
+            "front_track": null,
+            "limiting_track": null,
+            "cleared_side_tracks": []
+          }
+        },
+        "nearer_slower_target_front": false,
+        "speed_kmh": 23.953542070908533,
+        "source_lane": -1,
+        "close_front_escape": false,
+        "front_lane_ambiguous": false,
+        "outer_corner_lane": 1,
+        "outer_corner_clear": true,
+        "offline_ego_lane": -1,
+        "offline_ego_offset": -2.66952234150789,
+        "offline_fronts": {
+          "-1": 27.314021058311255,
+          "1": 57.56673342334404
+        },
+        "offline_wrong_recovery": false,
+        "offline_clear_front_change": false,
+        "offline_local_front_misclassification": false,
+        "offline_merge_abandonment": false
+      },
+      {
+        "step": 4428,
+        "time_s": 88.56,
+        "from_lane": 1,
+        "to_lane": -1,
+        "reason": "outer_corner_clear",
+        "time_gain_s": -0.4005636463007689,
+        "lane_forecasts": {
+          "-1": {
+            "eta_s": 2.1970453716908005,
+            "free_eta_s": 2.0970453716908004,
+            "route_metres": 26.529995356987154,
+            "change_cost_s": 0.1,
+            "front_gap_metres": null,
+            "front_speed_kmh": null,
+            "front_track": null,
+            "limiting_track": null,
+            "cleared_side_tracks": []
+          },
+          "1": {
+            "eta_s": 1.7964817253900316,
+            "free_eta_s": 1.7964817253900316,
+            "route_metres": 21.971585407369748,
+            "change_cost_s": 0.0,
+            "front_gap_metres": null,
+            "front_speed_kmh": null,
+            "front_track": null,
+            "limiting_track": null,
+            "cleared_side_tracks": []
+          }
+        },
+        "nearer_slower_target_front": false,
+        "speed_kmh": 34.97496232031062,
+        "source_lane": 1,
+        "close_front_escape": false,
+        "front_lane_ambiguous": false,
+        "outer_corner_lane": -1,
+        "outer_corner_clear": true,
+        "offline_ego_lane": 1,
+        "offline_ego_offset": 2.429270498056219,
+        "offline_fronts": {
+          "-1": -2.989607511990242,
+          "1": 60.491925924678355
+        },
+        "offline_wrong_recovery": false,
+        "offline_clear_front_change": false,
+        "offline_local_front_misclassification": false,
+        "offline_merge_abandonment": false
+      },
+      {
+        "step": 4650,
+        "time_s": 93.0,
+        "from_lane": -1,
+        "to_lane": 1,
+        "reason": "outer_corner_clear",
+        "time_gain_s": 28.823216022428703,
+        "lane_forecasts": {
+          "-1": {
+            "eta_s": 34.649686482112386,
+            "free_eta_s": 5.664157776173728,
+            "route_metres": 90.97785121088187,
+            "change_cost_s": 0.0,
+            "front_gap_metres": 8.479073247285163,
+            "front_speed_kmh": 8.715047617869446,
+            "front_track": 69,
+            "limiting_track": 69,
+            "cleared_side_tracks": []
+          },
+          "1": {
+            "eta_s": 5.8264704596836845,
+            "free_eta_s": 5.726470459683685,
+            "route_metres": 89.92804066242805,
+            "change_cost_s": 0.1,
+            "front_gap_metres": null,
+            "front_speed_kmh": null,
+            "front_track": null,
+            "limiting_track": null,
+            "cleared_side_tracks": []
+          }
+        },
+        "nearer_slower_target_front": false,
+        "speed_kmh": 31.39967728071604,
+        "source_lane": -1,
+        "close_front_escape": false,
+        "front_lane_ambiguous": false,
+        "outer_corner_lane": 1,
+        "outer_corner_clear": true,
+        "offline_ego_lane": -1,
+        "offline_ego_offset": -2.8645319058076355,
+        "offline_fronts": {
+          "-1": 8.398735118403641,
+          "1": null
+        },
+        "offline_wrong_recovery": false,
+        "offline_clear_front_change": false,
+        "offline_local_front_misclassification": false,
+        "offline_merge_abandonment": false
+      }
+    ],
+    "planned_changes": 15,
+    "recovery_changes": 0,
+    "unprofitable_planned_changes": 0,
+    "dominated_target_changes": 0
+  },
+  "lane_tracking": {
+    "method": "Offline ground-truth body rectangle projected to track centreline; never policy input",
+    "samples": 1219,
+    "intrusion_seconds": 4.12,
+    "intrusion_fraction": 0.0844954881050041,
+    "intrusion_events": 3,
+    "mean_centre_error_metres": 0.47834834123311193,
+    "peak_speed_kmh": 98.28039467802762,
+    "peak_command_kmh": 99.5215570142843
+  },
+  "latency_ms": {
+    "median": 74.9237499985611,
+    "p95": 111.28618999791797
+  }
+}

@@ -1,0 +1,6 @@
+# Offline training/export only. The controller does not require PyTorch.
+-r requirements.txt
+torch==2.5.1
+torchvision==0.20.1
+ultralytics==8.3.253
+onnx==1.17.0

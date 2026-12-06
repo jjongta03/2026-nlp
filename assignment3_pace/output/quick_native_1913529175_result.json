@@ -1,0 +1,40 @@
+{
+  "local_debug": true,
+  "seed": 1913529175,
+  "weather": "sunset",
+  "road_width": 7.97,
+  "max_steps": 10000,
+  "metrics": {
+    "progress": 49.17067491711911,
+    "center": 24.802905007661092,
+    "elapsed": 89.9,
+    "lap_time": null,
+    "lap_finished": false,
+    "completed_laps": 0,
+    "target_laps": 1,
+    "lap_times": [],
+    "lane_reward": 49.17067491711911,
+    "collision_count": 1,
+    "traffic_violations": 0,
+    "lane_departure": false,
+    "off_road_seconds": 0.0,
+    "stopped_seconds": 5.0,
+    "lane_departure_timeout": false,
+    "termination_reason": "stop_timeout"
+  },
+  "policy_files_sha256": {
+    "driving.py": "6401183421adc5a03a7061b1c03d454206808e78bef60d4fab6e343afa75487a",
+    "lane_planner.py": "0b504081a835d06d3f381f8f6a99701221f21de5c1c36f26066d11f638c98490",
+    "corridor_planner.py": "8b9a0968432dc7da1b5f6abc2c1571212164671a2423d40a3bd40e1194d6b1ad",
+    "motion_planner.py": "73945a25eb55406c0673181b24efca9db9c3f9db3847cd2c131069cbe0efee3d",
+    "road_pose.py": "cab1b495b0baba38292da7774c9fd4acde161be59bd09c6886765e057cf4050d",
+    "road_markings.py": "3e34cfa11d42b366b532136a0bd84e8dd4f107e760531f565762cf222cef641c",
+    "road_surface.py": "4b717bf78fcfe9291d60a3b3eff39c50a45b8eeabd7db52f33b26f6b652d0671",
+    "vehicle_geometry.py": "629217c63c547e62f029ca80e6971155e0e9f6daf74a80daad31f39fb247c2cd",
+    "controller.py": "20ebded1f93e29de0639ac9d3787734650b2c9d092a62139114bb99a5a98036d",
+    "detector.py": "0ca2f056c9853a5a946c48ee8134f0782106404c586bb5f02196e9d8112df5a8",
+    "models/vehicle_night_yolo11n.onnx": "90fb0f82a7670a9641ceb9fe8959ca9453e7b9382a224130417a9fc072b2725f"
+  },
+  "original_result": "C:\\Users\\wgpip\\OneDrive\\문서\\ChatGPT\\인공지능과 자율주행\\assignment3_pace\\output\\20261205-203205-105734\\result.json",
+  "protocol": "Unmodified launch.py asynchronous camera 50 Hz, perception target 25 Hz"
+}

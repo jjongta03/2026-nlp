@@ -1,0 +1,4 @@
+torch==2.5.1+cpu
+torchvision==0.20.1+cpu
+numpy==1.26.4
+opencv-python==4.11.0.86
